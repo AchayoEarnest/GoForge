@@ -1,0 +1,778 @@
+[
+ {
+  "slug": "go-beginner",
+  "language": "go",
+  "title": "Go for Beginners",
+  "summary": "Write, compile and run your first Go programs.",
+  "lessons": [
+   {
+    "slug": "hello",
+    "module": "Basics",
+    "title": "Your first program",
+    "text": "Every runnable Go program has a `main` package and a `main` function. Execution starts at the first line of `main`.\n\nThe `fmt` package prints text. `fmt.Println` writes its arguments and then starts a new line.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"Hello, Go!\")\n}\n",
+    "output": "Hello, Go!\n",
+    "quiz": [
+     {
+      "prompt": "Where does a Go program start running?",
+      "options": [
+       "In func main of package main",
+       "At the first line of the file",
+       "In the import block"
+      ],
+      "answer": 0,
+      "explanation": "The runtime calls main.main after setting up packages."
+     },
+     {
+      "prompt": "What does fmt.Println do after printing?",
+      "options": [
+       "Ends the program",
+       "Waits for input",
+       "Starts a new line"
+      ],
+      "answer": 2,
+      "explanation": "The ln stands for line."
+     }
+    ],
+    "challenge": ""
+   },
+   {
+    "slug": "variables",
+    "module": "Basics",
+    "title": "Variables and types",
+    "text": "A variable holds a value of one type. `:=` declares a variable and infers its type from the value. `var` declares one with an explicit type, starting at its zero value.\n\nGo refuses to compile a local variable that you declare and never use.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tname := \"Amina\"\n\tvar age int\n\tage = 21\n\tfmt.Println(name, age)\n}\n",
+    "output": "Amina 21\n",
+    "quiz": [
+     {
+      "prompt": "What is the value of x after `var x int`?",
+      "options": [
+       "nil",
+       "0",
+       "It is undefined"
+      ],
+      "answer": 1,
+      "explanation": "Every type has a zero value. For int it is 0."
+     },
+     {
+      "prompt": "What happens to an unused local variable?",
+      "options": [
+       "It causes a crash when run",
+       "It is silently ignored",
+       "The program does not compile"
+      ],
+      "answer": 2,
+      "explanation": "The compiler reports 'declared and not used'."
+     }
+    ],
+    "challenge": "sum-two-numbers"
+   },
+   {
+    "slug": "conditions",
+    "module": "Control flow",
+    "title": "Making decisions",
+    "text": "`if` runs a block only when its condition is true. Braces are required and parentheses around the condition are not needed.\n\n`switch` compares several cases, and Go stops after the first match without needing `break`.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tscore := 72\n\tif score >= 50 {\n\t\tfmt.Println(\"pass\")\n\t} else {\n\t\tfmt.Println(\"fail\")\n\t}\n}\n",
+    "output": "pass\n",
+    "quiz": [
+     {
+      "prompt": "Do Go switch cases fall through by default?",
+      "options": [
+       "No, only the matched case runs",
+       "Yes, always",
+       "Only the default case does"
+      ],
+      "answer": 0,
+      "explanation": "Use the fallthrough keyword if you really want it."
+     },
+     {
+      "prompt": "Which condition is true when n is even?",
+      "options": [
+       "n/2 == 0",
+       "n%2 = 0",
+       "n%2 == 0"
+      ],
+      "answer": 2,
+      "explanation": "% gives the remainder, and == compares."
+     }
+    ],
+    "challenge": ""
+   },
+   {
+    "slug": "loops",
+    "module": "Control flow",
+    "title": "Repeating with for",
+    "text": "Go has a single loop keyword, `for`. The three parts are a start, a condition and a step.\n\n`for i := range 3` counts 0, 1, 2.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor i := 1; i <= 3; i++ {\n\t\tfmt.Println(i)\n\t}\n}\n",
+    "output": "1\n2\n3\n",
+    "quiz": [
+     {
+      "prompt": "How many times does `for i := range 3` run?",
+      "options": [
+       "4",
+       "3",
+       "2"
+      ],
+      "answer": 1,
+      "explanation": "i takes the values 0, 1 and 2."
+     },
+     {
+      "prompt": "Which loop keywords does Go have?",
+      "options": [
+       "for, while and do",
+       "for and while",
+       "Only for"
+      ],
+      "answer": 2,
+      "explanation": "A for with just a condition behaves like while."
+     }
+    ],
+    "challenge": "fizzbuzz"
+   },
+   {
+    "slug": "functions",
+    "module": "Building blocks",
+    "title": "Functions",
+    "text": "A function names a piece of work. Parameter and result types come after the names.\n\nA function can return more than one value, which is how Go reports errors.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc divide(a, b int) (int, int) {\n\treturn a / b, a % b\n}\n\nfunc main() {\n\tq, r := divide(17, 5)\n\tfmt.Println(q, r)\n}\n",
+    "output": "3 2\n",
+    "quiz": [
+     {
+      "prompt": "What is 17 / 5 with int values?",
+      "options": [
+       "4",
+       "3",
+       "3.4"
+      ],
+      "answer": 1,
+      "explanation": "Integer division discards the remainder."
+     },
+     {
+      "prompt": "Can a Go function return two values?",
+      "options": [
+       "No",
+       "Only inside a struct",
+       "Yes"
+      ],
+      "answer": 2,
+      "explanation": "Multiple results are part of the language."
+     }
+    ],
+    "challenge": "average"
+   },
+   {
+    "slug": "collections",
+    "module": "Building blocks",
+    "title": "Slices and maps",
+    "text": "A slice is a growable list. `append` returns a new slice, so assign the result back.\n\nA map stores values by key. Reading a missing key gives the zero value.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tnums := []int{3, 1}\n\tnums = append(nums, 2)\n\tages := map[string]int{\"Ali\": 30}\n\tfmt.Println(nums, len(nums), ages[\"Zed\"])\n}\n",
+    "output": "[3 1 2] 3 0\n",
+    "quiz": [
+     {
+      "prompt": "What does reading a missing key from a map[string]int give?",
+      "options": [
+       "0",
+       "A crash",
+       "nil"
+      ],
+      "answer": 0,
+      "explanation": "You get the zero value of the value type."
+     },
+     {
+      "prompt": "Why write `s = append(s, v)`?",
+      "options": [
+       "It sorts the slice",
+       "append returns the updated slice",
+       "Slices cannot be changed"
+      ],
+      "answer": 1,
+      "explanation": "The result may point to a new backing array."
+     }
+    ],
+    "challenge": "word-frequency"
+   }
+  ]
+ },
+ {
+  "slug": "python-beginner",
+  "language": "python",
+  "title": "Python for Beginners",
+  "summary": "Start programming with clear, readable Python.",
+  "lessons": [
+   {
+    "slug": "hello",
+    "module": "Basics",
+    "title": "Your first program",
+    "text": "Python runs a file from the top, one line at a time. `print` writes its arguments and then starts a new line.\n\nText in quotes is called a string.",
+    "example": "print(\"Hello, Python!\")\n",
+    "output": "Hello, Python!\n",
+    "quiz": [
+     {
+      "prompt": "In what order does Python run a file?",
+      "options": [
+       "The main function first",
+       "Top to bottom",
+       "Alphabetically"
+      ],
+      "answer": 1,
+      "explanation": "There is no required main function."
+     },
+     {
+      "prompt": "Which of these is a string?",
+      "options": [
+       "\"42\"",
+       "4.2",
+       "42"
+      ],
+      "answer": 0,
+      "explanation": "Quotes make it text."
+     }
+    ],
+    "challenge": ""
+   },
+   {
+    "slug": "variables",
+    "module": "Basics",
+    "title": "Variables and types",
+    "text": "A variable is a name for a value. You do not declare its type: the value has one.\n\n`input()` always returns a string, so convert it with `int` or `float` before doing arithmetic.",
+    "example": "name = \"Amina\"\nage = 21\nprint(name, age + 1)\n",
+    "output": "Amina 22\n",
+    "quiz": [
+     {
+      "prompt": "What is \"2\" + \"3\"?",
+      "options": [
+       "An error",
+       "\"23\"",
+       "5"
+      ],
+      "answer": 1,
+      "explanation": "Adding strings joins them."
+     },
+     {
+      "prompt": "What type does input() return?",
+      "options": [
+       "It depends on what was typed",
+       "int",
+       "str"
+      ],
+      "answer": 2,
+      "explanation": "Convert it yourself."
+     }
+    ],
+    "challenge": "sum-two-numbers"
+   },
+   {
+    "slug": "conditions",
+    "module": "Control flow",
+    "title": "Making decisions",
+    "text": "`if`, `elif` and `else` choose what runs. The indented lines belong to the block, so indentation is part of the syntax.",
+    "example": "score = 72\nif score >= 80:\n    print(\"great\")\nelif score >= 50:\n    print(\"pass\")\nelse:\n    print(\"fail\")\n",
+    "output": "pass\n",
+    "quiz": [
+     {
+      "prompt": "What marks the body of an if block?",
+      "options": [
+       "The word end",
+       "Indentation",
+       "Braces"
+      ],
+      "answer": 1,
+      "explanation": "Use four spaces."
+     },
+     {
+      "prompt": "Which operator tests equality?",
+      "options": [
+       "=",
+       "equals",
+       "=="
+      ],
+      "answer": 2,
+      "explanation": "A single = assigns."
+     }
+    ],
+    "challenge": ""
+   },
+   {
+    "slug": "loops",
+    "module": "Control flow",
+    "title": "Loops",
+    "text": "`for` walks through a sequence. `range(1, 4)` produces 1, 2 and 3: the end is not included.\n\n`while` repeats as long as a condition stays true.",
+    "example": "for i in range(1, 4):\n    print(i)\n",
+    "output": "1\n2\n3\n",
+    "quiz": [
+     {
+      "prompt": "Which numbers does range(3) produce?",
+      "options": [
+       "1, 2, 3",
+       "0, 1, 2, 3",
+       "0, 1, 2"
+      ],
+      "answer": 2,
+      "explanation": "It starts at 0 and stops before 3."
+     },
+     {
+      "prompt": "When does a while loop stop?",
+      "options": [
+       "When its condition becomes false",
+       "When it reaches the end of the file",
+       "After ten rounds"
+      ],
+      "answer": 0,
+      "explanation": "A condition that never changes loops forever."
+     }
+    ],
+    "challenge": "fizzbuzz"
+   },
+   {
+    "slug": "functions",
+    "module": "Building blocks",
+    "title": "Functions",
+    "text": "`def` creates a function. `return` sends a value back to the caller. A function without `return` gives `None`.",
+    "example": "def area(width, height=1):\n    return width * height\n\nprint(area(3, 4), area(5))\n",
+    "output": "12 5\n",
+    "quiz": [
+     {
+      "prompt": "What does a function without return give back?",
+      "options": [
+       "0",
+       "None",
+       "An empty string"
+      ],
+      "answer": 1,
+      "explanation": "None means no value."
+     },
+     {
+      "prompt": "In `def f(a, b=2)`, what is b when you call f(1)?",
+      "options": [
+       "2",
+       "1",
+       "An error"
+      ],
+      "answer": 0,
+      "explanation": "b has a default value."
+     }
+    ],
+    "challenge": "average"
+   },
+   {
+    "slug": "collections",
+    "module": "Building blocks",
+    "title": "Lists and dictionaries",
+    "text": "A list keeps items in order, and `append` adds to the end. A dictionary stores values by key.\n\n`get` reads a key and returns a fallback when it is missing.",
+    "example": "nums = [3, 1]\nnums.append(2)\nages = {\"Ali\": 30}\nprint(nums, len(nums), ages.get(\"Zed\", 0))\n",
+    "output": "[3, 1, 2] 3 0\n",
+    "quiz": [
+     {
+      "prompt": "What is the first index of a list?",
+      "options": [
+       "-1",
+       "0",
+       "1"
+      ],
+      "answer": 1,
+      "explanation": "-1 refers to the last item."
+     },
+     {
+      "prompt": "What does ages['Zed'] do if the key is missing?",
+      "options": [
+       "Returns None",
+       "Raises KeyError",
+       "Returns 0"
+      ],
+      "answer": 1,
+      "explanation": "Use get for a fallback."
+     }
+    ],
+    "challenge": "word-frequency"
+   }
+  ]
+ },
+ {
+  "slug": "javascript-beginner",
+  "language": "javascript",
+  "title": "JavaScript for Beginners",
+  "summary": "Learn the language of the web, running on Node.js.",
+  "lessons": [
+   {
+    "slug": "hello",
+    "module": "Basics",
+    "title": "Your first program",
+    "text": "JavaScript runs statements from top to bottom. This course runs it with Node.js, outside a web page.\n\n`console.log` prints its arguments and starts a new line.",
+    "example": "console.log(\"Hello, JavaScript!\");\n",
+    "output": "Hello, JavaScript!\n",
+    "quiz": [
+     {
+      "prompt": "Which call prints to the console?",
+      "options": [
+       "print",
+       "echo",
+       "console.log"
+      ],
+      "answer": 2,
+      "explanation": "console is a built-in object."
+     },
+     {
+      "prompt": "What does Node.js let you do?",
+      "options": [
+       "Compile Go programs",
+       "Run JavaScript outside a browser",
+       "Style web pages"
+      ],
+      "answer": 1,
+      "explanation": "Node.js is a JavaScript runtime."
+     }
+    ],
+    "challenge": ""
+   },
+   {
+    "slug": "variables",
+    "module": "Basics",
+    "title": "Variables and types",
+    "text": "`const` creates a name that cannot be reassigned, `let` one that can. Template literals in backticks insert values with `${...}`.",
+    "example": "const name = \"Amina\";\nlet age = 21;\nage += 1;\nconsole.log(`${name} ${age}`);\n",
+    "output": "Amina 22\n",
+    "quiz": [
+     {
+      "prompt": "What does `const x = 1; x = 2;` do?",
+      "options": [
+       "Fails with an error",
+       "Sets x to 2",
+       "Creates a second x"
+      ],
+      "answer": 0,
+      "explanation": "const bindings cannot be reassigned."
+     },
+     {
+      "prompt": "What is '2' + 3?",
+      "options": [
+       "An error",
+       "'23'",
+       "5"
+      ],
+      "answer": 1,
+      "explanation": "The number is converted to a string."
+     }
+    ],
+    "challenge": "sum-two-numbers"
+   },
+   {
+    "slug": "conditions",
+    "module": "Control flow",
+    "title": "Making decisions",
+    "text": "`if` and `else` choose which block runs. Compare with `===`, which does not convert types.",
+    "example": "const score = 72;\nif (score >= 50) {\n  console.log(\"pass\");\n} else {\n  console.log(\"fail\");\n}\n",
+    "output": "pass\n",
+    "quiz": [
+     {
+      "prompt": "Which comparison does not convert types?",
+      "options": [
+       "==",
+       "=",
+       "==="
+      ],
+      "answer": 2,
+      "explanation": "Prefer === in almost every case."
+     },
+     {
+      "prompt": "Which of these counts as false in an if?",
+      "options": [
+       "[]",
+       "0",
+       "'0'"
+      ],
+      "answer": 1,
+      "explanation": "A non-empty string and any array are truthy."
+     }
+    ],
+    "challenge": ""
+   },
+   {
+    "slug": "loops",
+    "module": "Control flow",
+    "title": "Loops",
+    "text": "A `for` loop has a start, a condition and a step. `for ... of` visits each item in an array.",
+    "example": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}\n",
+    "output": "1\n2\n3\n",
+    "quiz": [
+     {
+      "prompt": "What does `i++` do?",
+      "options": [
+       "Adds one to i",
+       "Compares i with itself",
+       "Doubles i"
+      ],
+      "answer": 0,
+      "explanation": "It is shorthand for i += 1."
+     },
+     {
+      "prompt": "Which loop gives each value of an array?",
+      "options": [
+       "if ... of",
+       "for ... of",
+       "for ... in"
+      ],
+      "answer": 1,
+      "explanation": "for ... in gives keys, not values."
+     }
+    ],
+    "challenge": "fizzbuzz"
+   },
+   {
+    "slug": "functions",
+    "module": "Building blocks",
+    "title": "Functions",
+    "text": "Arrow functions are a short way to write functions. With no braces, the expression is returned.",
+    "example": "const area = (w, h = 1) => w * h;\nconsole.log(area(3, 4), area(5));\n",
+    "output": "12 5\n",
+    "quiz": [
+     {
+      "prompt": "What does `(a) => a * 2` return for 4?",
+      "options": [
+       "undefined",
+       "8",
+       "4"
+      ],
+      "answer": 1,
+      "explanation": "The expression after the arrow is the result."
+     },
+     {
+      "prompt": "What does a function without return give?",
+      "options": [
+       "undefined",
+       "0",
+       "null"
+      ],
+      "answer": 0,
+      "explanation": "undefined is the default result."
+     }
+    ],
+    "challenge": "average"
+   },
+   {
+    "slug": "collections",
+    "module": "Building blocks",
+    "title": "Arrays and objects",
+    "text": "An array keeps items in order, and `push` adds to the end. An object stores values by key. `??` supplies a fallback for a missing value.",
+    "example": "const nums = [3, 1];\nnums.push(2);\nconst ages = { Ali: 30 };\nconsole.log(nums.join(\",\"), nums.length, ages[\"Zed\"] ?? 0);\n",
+    "output": "3,1,2 3 0\n",
+    "quiz": [
+     {
+      "prompt": "What does reading a missing object key give?",
+      "options": [
+       "An error",
+       "0",
+       "undefined"
+      ],
+      "answer": 2,
+      "explanation": "Use ?? to provide a fallback."
+     },
+     {
+      "prompt": "What does map return?",
+      "options": [
+       "A single value",
+       "A new array",
+       "The same array, changed"
+      ],
+      "answer": 1,
+      "explanation": "Use reduce for a single value."
+     }
+    ],
+    "challenge": "word-frequency"
+   }
+  ]
+ },
+ {
+  "slug": "typescript-beginner",
+  "language": "typescript",
+  "title": "TypeScript for Beginners",
+  "summary": "JavaScript with types that catch mistakes early.",
+  "lessons": [
+   {
+    "slug": "hello",
+    "module": "Basics",
+    "title": "Your first program",
+    "text": "TypeScript is JavaScript with types. The compiler checks the types and then emits JavaScript, which runs.\n\n`console.log` prints its arguments and starts a new line.",
+    "example": "console.log(\"Hello, TypeScript!\");\n",
+    "output": "Hello, TypeScript!\n",
+    "quiz": [
+     {
+      "prompt": "Which call prints to the console?",
+      "options": [
+       "print",
+       "echo",
+       "console.log"
+      ],
+      "answer": 2,
+      "explanation": "console is a built-in object."
+     },
+     {
+      "prompt": "What happens before TypeScript code runs?",
+      "options": [
+       "It is type checked and turned into JavaScript",
+       "Nothing, it runs directly",
+       "The browser checks types while it runs"
+      ],
+      "answer": 0,
+      "explanation": "Types exist only at compile time."
+     }
+    ],
+    "challenge": ""
+   },
+   {
+    "slug": "variables",
+    "module": "Basics",
+    "title": "Variables and types",
+    "text": "Add a type after the name with a colon. Often the compiler can infer it for you. `const` cannot be reassigned, `let` can.",
+    "example": "const name: string = \"Amina\";\nlet age: number = 21;\nage += 1;\nconsole.log(`${name} ${age}`);\n",
+    "output": "Amina 22\n",
+    "quiz": [
+     {
+      "prompt": "What does `const x = 1; x = 2;` do?",
+      "options": [
+       "Fails with an error",
+       "Sets x to 2",
+       "Creates a second x"
+      ],
+      "answer": 0,
+      "explanation": "const bindings cannot be reassigned."
+     },
+     {
+      "prompt": "What does the compiler say about `const n: number = 'a'`?",
+      "options": [
+       "Nothing",
+       "It converts it to 0",
+       "Type error"
+      ],
+      "answer": 2,
+      "explanation": "A string is not assignable to number."
+     }
+    ],
+    "challenge": "sum-two-numbers"
+   },
+   {
+    "slug": "conditions",
+    "module": "Control flow",
+    "title": "Making decisions",
+    "text": "`if` and `else` choose which block runs. Compare with `===`, which does not convert types.\n\nInside an `if (typeof x === 'string')` block the compiler knows x is a string. This is called narrowing.",
+    "example": "const score: number = 72;\nif (score >= 50) {\n  console.log(\"pass\");\n} else {\n  console.log(\"fail\");\n}\n",
+    "output": "pass\n",
+    "quiz": [
+     {
+      "prompt": "Which comparison does not convert types?",
+      "options": [
+       "==",
+       "=",
+       "==="
+      ],
+      "answer": 2,
+      "explanation": "Prefer === in almost every case."
+     },
+     {
+      "prompt": "Which of these counts as false in an if?",
+      "options": [
+       "[]",
+       "0",
+       "'0'"
+      ],
+      "answer": 1,
+      "explanation": "A non-empty string and any array are truthy."
+     }
+    ],
+    "challenge": ""
+   },
+   {
+    "slug": "loops",
+    "module": "Control flow",
+    "title": "Loops",
+    "text": "A `for` loop has a start, a condition and a step. `for ... of` visits each item in an array.",
+    "example": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}\n",
+    "output": "1\n2\n3\n",
+    "quiz": [
+     {
+      "prompt": "What does `i++` do?",
+      "options": [
+       "Adds one to i",
+       "Compares i with itself",
+       "Doubles i"
+      ],
+      "answer": 0,
+      "explanation": "It is shorthand for i += 1."
+     },
+     {
+      "prompt": "Which loop gives each value of an array?",
+      "options": [
+       "if ... of",
+       "for ... of",
+       "for ... in"
+      ],
+      "answer": 1,
+      "explanation": "for ... in gives keys, not values."
+     }
+    ],
+    "challenge": "fizzbuzz"
+   },
+   {
+    "slug": "functions",
+    "module": "Building blocks",
+    "title": "Functions",
+    "text": "Arrow functions are a short way to write functions. With no braces, the expression is returned. Annotate the parameters, and the compiler checks every call.",
+    "example": "const area = (w: number, h: number = 1): number => w * h;\nconsole.log(area(3, 4), area(5));\n",
+    "output": "12 5\n",
+    "quiz": [
+     {
+      "prompt": "What does `(a) => a * 2` return for 4?",
+      "options": [
+       "undefined",
+       "8",
+       "4"
+      ],
+      "answer": 1,
+      "explanation": "The expression after the arrow is the result."
+     },
+     {
+      "prompt": "What happens with `area('3', 4)`?",
+      "options": [
+       "It returns 12",
+       "It returns '3333'",
+       "It does not compile"
+      ],
+      "answer": 2,
+      "explanation": "The argument type is wrong."
+     }
+    ],
+    "challenge": "average"
+   },
+   {
+    "slug": "collections",
+    "module": "Building blocks",
+    "title": "Interfaces and arrays",
+    "text": "An `interface` describes the shape of an object. `number[]` is an array of numbers.",
+    "example": "interface User {\n  name: string;\n  age: number;\n}\n\nconst users: User[] = [{ name: \"Ali\", age: 30 }];\nusers.push({ name: \"Zed\", age: 25 });\nconsole.log(users.map((u) => u.name).join(\", \"));\n",
+    "output": "Ali, Zed\n",
+    "quiz": [
+     {
+      "prompt": "What does an interface produce in the emitted JavaScript?",
+      "options": [
+       "Nothing",
+       "An object",
+       "A class"
+      ],
+      "answer": 0,
+      "explanation": "Interfaces exist only for the type checker."
+     },
+     {
+      "prompt": "What does map return?",
+      "options": [
+       "A single value",
+       "A new array",
+       "The same array, changed"
+      ],
+      "answer": 1,
+      "explanation": "Use reduce for a single value."
+     }
+    ],
+    "challenge": "word-frequency"
+   }
+  ]
+ }
+]

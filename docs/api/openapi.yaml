@@ -1,0 +1,335 @@
+openapi: 3.0.3
+info:
+  title: GoForge Academy API
+  version: 0.1.0
+servers: [{ url: /api/v1 }]
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: gf_session }
+paths:
+  /auth/register:
+    post:
+      summary: "Create an account"
+      requestBody: { required: true, description: "{email, name, password}", content: { application/json: { schema: { type: object } } } }
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /auth/verify:
+    post:
+      summary: "Verify an email token"
+      requestBody: { required: true, description: "{token}", content: { application/json: { schema: { type: object } } } }
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /auth/login:
+    post:
+      summary: "Sign in (sets cookie)"
+      requestBody: { required: true, description: "{email, password}", content: { application/json: { schema: { type: object } } } }
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /auth/logout:
+    post:
+      summary: "Sign out"
+      requestBody: { required: true, description: "{}", content: { application/json: { schema: { type: object } } } }
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /auth/me:
+    get:
+      summary: "Current user"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /languages:
+    get:
+      summary: "Enabled languages"
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /code/run:
+    post:
+      summary: "Queue a program"
+      security: [{ session: [] }]
+      requestBody: { required: true, description: "{language, files[{name,content}], stdin, idempotencyKey}", content: { application/json: { schema: { type: object } } } }
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /code/format:
+    post:
+      summary: "Queue formatting (Go only)"
+      security: [{ session: [] }]
+      requestBody: { required: true, description: "{language, files[1]}", content: { application/json: { schema: { type: object } } } }
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /executions/{id}:
+    get:
+      summary: "Job status and result (own jobs)"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /executions/{id}/cancel:
+    post:
+      summary: "Cancel a job"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody: { required: true, description: "{}", content: { application/json: { schema: { type: object } } } }
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /challenges:
+    get:
+      summary: "List challenges"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /challenges/{slug}:
+    get:
+      summary: "Challenge and public examples"
+      security: [{ session: [] }]
+      parameters: [{ name: slug, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /challenges/{slug}/submit:
+    post:
+      summary: "Queue a graded submission"
+      security: [{ session: [] }]
+      parameters: [{ name: slug, in: path, required: true, schema: { type: string } }]
+      requestBody: { required: true, description: "{language, files, idempotencyKey}", content: { application/json: { schema: { type: object } } } }
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /challenges/{slug}/submissions:
+    get:
+      summary: "Own submissions"
+      security: [{ session: [] }]
+      parameters: [{ name: slug, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /student/dashboard:
+    get:
+      summary: "Progress summary"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /leaderboard:
+    get:
+      summary: "All-time top 50"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /admin/analytics:
+    get:
+      summary: "Execution counts (admin)"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /admin/languages/{id}:
+    patch:
+      summary: "Enable or disable a language (admin)"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody: { required: true, description: "{enabled}", content: { application/json: { schema: { type: object } } } }
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /courses:
+    get:
+      summary: "GET /courses"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /courses/{course}:
+    get:
+      summary: "GET /courses/{course}"
+      security: [{ session: [] }]
+      parameters: [{ name: course, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /courses/{course}/lessons/{lesson}:
+    get:
+      summary: "GET /courses/{course}/lessons/{lesson}"
+      security: [{ session: [] }]
+      parameters: [{ name: course, in: path, required: true, schema: { type: string } }, { name: lesson, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /courses/{course}/lessons/{lesson}/quiz:
+    post:
+      summary: "POST /courses/{course}/lessons/{lesson}/quiz"
+      security: [{ session: [] }]
+      parameters: [{ name: course, in: path, required: true, schema: { type: string } }, { name: lesson, in: path, required: true, schema: { type: string } }]
+      requestBody: { required: true, description: "{answers: [int]}", content: { application/json: { schema: { type: object } } } }
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /student/preferences:
+    get:
+      summary: "GET /student/preferences"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+    post:
+      summary: "POST /student/preferences"
+      security: [{ session: [] }]
+      requestBody: { required: true, description: "{showOnLeaderboard: bool}", content: { application/json: { schema: { type: object } } } }
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /auth/forgot-password:
+    post:
+      summary: "POST /auth/forgot-password"
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /auth/reset-password:
+    post:
+      summary: "POST /auth/reset-password"
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /account/password:
+    post:
+      summary: "POST /account/password"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /account/delete:
+    post:
+      summary: "POST /account/delete"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /account/export:
+    get:
+      summary: "GET /account/export"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /projects:
+    get:
+      summary: "GET /projects"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+    post:
+      summary: "POST /projects"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /projects/{id}:
+    get:
+      summary: "GET /projects/{id}"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+    post:
+      summary: "POST /projects/{id}"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /projects/{id}/delete:
+    post:
+      summary: "POST /projects/{id}/delete"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /projects/{id}/duplicate:
+    post:
+      summary: "POST /projects/{id}/duplicate"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /projects/{id}/versions:
+    get:
+      summary: "GET /projects/{id}/versions"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /projects/{id}/export:
+    get:
+      summary: "GET /projects/{id}/export"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /organizations:
+    get:
+      summary: "GET /organizations"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+    post:
+      summary: "POST /organizations"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /join:
+    post:
+      summary: "POST /join"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /organizations/{id}/classes:
+    post:
+      summary: "POST /organizations/{id}/classes"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /classes/{id}:
+    get:
+      summary: "GET /classes/{id}"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /classes/{id}/assignments:
+    post:
+      summary: "POST /classes/{id}/assignments"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /classes/{id}/remove:
+    post:
+      summary: "POST /classes/{id}/remove"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /submissions/{id}:
+    get:
+      summary: "GET /submissions/{id}"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /submissions/{id}/feedback:
+    post:
+      summary: "POST /submissions/{id}/feedback"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /notifications:
+    get:
+      summary: "GET /notifications"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /notifications/read:
+    post:
+      summary: "POST /notifications/read"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /certificates:
+    get:
+      summary: "GET /certificates"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /certificates/{number}:
+    get:
+      summary: "GET /certificates/{number}"
+      parameters: [{ name: number, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /competitions:
+    get:
+      summary: "GET /competitions"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /competitions/{id}:
+    get:
+      summary: "GET /competitions/{id}"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /competitions/{id}/join:
+    post:
+      summary: "POST /competitions/{id}/join"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /challenges/{slug}/comments:
+    get:
+      summary: "GET /challenges/{slug}/comments"
+      security: [{ session: [] }]
+      parameters: [{ name: slug, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+    post:
+      summary: "POST /challenges/{slug}/comments"
+      security: [{ session: [] }]
+      parameters: [{ name: slug, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /comments/{id}/report:
+    post:
+      summary: "POST /comments/{id}/report"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /admin/overview:
+    get:
+      summary: "GET /admin/overview"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /admin/challenges:
+    post:
+      summary: "POST /admin/challenges"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /admin/competitions:
+    post:
+      summary: "POST /admin/competitions"
+      security: [{ session: [] }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }
+  /admin/comments/{id}/hide:
+    post:
+      summary: "POST /admin/comments/{id}/hide"
+      security: [{ session: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, default: { description: "Error: {error: {code, message}}" } }

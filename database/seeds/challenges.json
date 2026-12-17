@@ -1,0 +1,883 @@
+[
+ {
+  "slug": "sum-two-numbers",
+  "title": "Sum of Two Numbers",
+  "difficulty": "beginner",
+  "category": "Variables",
+  "xp": 10,
+  "checker": "lines",
+  "body": {
+   "statement": "Add two whole numbers.",
+   "inputSpec": "One line with two integers a and b, separated by a space. |a|, |b| ≤ 1,000,000,000.",
+   "outputSpec": "Their sum.",
+   "hints": [
+    "Split the line on spaces.",
+    "Convert each part to a number before adding."
+   ],
+   "starters": {
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Read the input, then print your answer.\n\tfmt.Println()\n}\n",
+    "python": "# Read the input with input(), then print your answer.\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n",
+    "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n"
+   }
+  },
+  "tests": [
+   {
+    "input": "2 3",
+    "expected": "5",
+    "hidden": false
+   },
+   {
+    "input": "10 -4",
+    "expected": "6",
+    "hidden": false
+   },
+   {
+    "input": "0 0",
+    "expected": "0",
+    "hidden": true
+   },
+   {
+    "input": "1000000000 1000000000",
+    "expected": "2000000000",
+    "hidden": true
+   },
+   {
+    "input": "-7 -8",
+    "expected": "-15",
+    "hidden": true
+   }
+  ],
+  "solutions": {
+   "go": "package main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar a, b int\n\tfmt.Scan(&a, &b)\n\tfmt.Println(a + b)\n}\n",
+   "python": "a, b = map(int, input().split())\nprint(a + b)\n",
+   "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconst [a, b] = input.split(' ').map(Number);\nconsole.log(a + b);\n",
+   "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconst [a, b] = input.split(' ').map(Number);\nconsole.log(a + b);\n"
+  }
+ },
+ {
+  "slug": "fizzbuzz",
+  "title": "FizzBuzz",
+  "difficulty": "beginner",
+  "category": "Loops",
+  "xp": 15,
+  "checker": "lines",
+  "body": {
+   "statement": "Print the numbers from 1 to n, one per line. Print Fizz for multiples of 3, Buzz for multiples of 5 and FizzBuzz for multiples of both.",
+   "inputSpec": "One integer n, 1 ≤ n ≤ 1000.",
+   "outputSpec": "n lines.",
+   "hints": [
+    "Test for 15 before 3 and 5."
+   ],
+   "starters": {
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Read the input, then print your answer.\n\tfmt.Println()\n}\n",
+    "python": "# Read the input with input(), then print your answer.\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n",
+    "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n"
+   }
+  },
+  "tests": [
+   {
+    "input": "5",
+    "expected": "1\n2\nFizz\n4\nBuzz",
+    "hidden": false
+   },
+   {
+    "input": "15",
+    "expected": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz",
+    "hidden": false
+   },
+   {
+    "input": "1",
+    "expected": "1",
+    "hidden": true
+   },
+   {
+    "input": "30",
+    "expected": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n16\n17\nFizz\n19\nBuzz\nFizz\n22\n23\nFizz\nBuzz\n26\nFizz\n28\n29\nFizzBuzz",
+    "hidden": true
+   },
+   {
+    "input": "100",
+    "expected": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n16\n17\nFizz\n19\nBuzz\nFizz\n22\n23\nFizz\nBuzz\n26\nFizz\n28\n29\nFizzBuzz\n31\n32\nFizz\n34\nBuzz\nFizz\n37\n38\nFizz\nBuzz\n41\nFizz\n43\n44\nFizzBuzz\n46\n47\nFizz\n49\nBuzz\nFizz\n52\n53\nFizz\nBuzz\n56\nFizz\n58\n59\nFizzBuzz\n61\n62\nFizz\n64\nBuzz\nFizz\n67\n68\nFizz\nBuzz\n71\nFizz\n73\n74\nFizzBuzz\n76\n77\nFizz\n79\nBuzz\nFizz\n82\n83\nFizz\nBuzz\n86\nFizz\n88\n89\nFizzBuzz\n91\n92\nFizz\n94\nBuzz\nFizz\n97\n98\nFizz\nBuzz",
+    "hidden": true
+   }
+  ],
+  "solutions": {
+   "go": "package main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar n int\n\tfmt.Scan(&n)\n\tfor i := 1; i <= n; i++ {\n\t\tswitch {\n\t\tcase i%15 == 0:\n\t\t\tfmt.Println(\"FizzBuzz\")\n\t\tcase i%3 == 0:\n\t\t\tfmt.Println(\"Fizz\")\n\t\tcase i%5 == 0:\n\t\t\tfmt.Println(\"Buzz\")\n\t\tdefault:\n\t\t\tfmt.Println(i)\n\t\t}\n\t}\n}\n",
+   "python": "for i in range(1, int(input()) + 1):\n    print('Fizz' * (i % 3 == 0) + 'Buzz' * (i % 5 == 0) or i)\n",
+   "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nfor (let i = 1; i <= Number(input); i++) {\n  console.log((i % 3 ? '' : 'Fizz') + (i % 5 ? '' : 'Buzz') || i);\n}\n",
+   "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nfor (let i = 1; i <= Number(input); i++) {\n  console.log((i % 3 ? '' : 'Fizz') + (i % 5 ? '' : 'Buzz') || i);\n}\n"
+  }
+ },
+ {
+  "slug": "reverse-string",
+  "title": "Reverse a String",
+  "difficulty": "beginner",
+  "category": "Strings",
+  "xp": 10,
+  "checker": "lines",
+  "body": {
+   "statement": "Print the line of text backwards.",
+   "inputSpec": "One line of up to 1000 ASCII characters.",
+   "outputSpec": "The reversed line.",
+   "hints": [
+    "Walk from the last character to the first."
+   ],
+   "starters": {
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Read the input, then print your answer.\n\tfmt.Println()\n}\n",
+    "python": "# Read the input with input(), then print your answer.\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n",
+    "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n"
+   }
+  },
+  "tests": [
+   {
+    "input": "hello",
+    "expected": "olleh",
+    "hidden": false
+   },
+   {
+    "input": "GoForge Academy",
+    "expected": "ymedacA egroFoG",
+    "hidden": false
+   },
+   {
+    "input": "a",
+    "expected": "a",
+    "hidden": true
+   },
+   {
+    "input": "racecar",
+    "expected": "racecar",
+    "hidden": true
+   },
+   {
+    "input": "12345 !?",
+    "expected": "?! 54321",
+    "hidden": true
+   }
+  ],
+  "solutions": {
+   "go": "package main\n\nimport (\n\t\"bufio\"\n\t\"fmt\"\n\t\"os\"\n\t\"strings\"\n)\n\nfunc main() {\n\ts, _ := bufio.NewReader(os.Stdin).ReadString('\\n')\n\ts = strings.TrimRight(s, \"\\r\\n\")\n\tr := []rune(s)\n\tfor i, j := 0, len(r)-1; i < j; i, j = i+1, j-1 {\n\t\tr[i], r[j] = r[j], r[i]\n\t}\n\tfmt.Println(string(r))\n}\n",
+   "python": "print(input()[::-1])\n",
+   "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconsole.log([...input].reverse().join(''));\n",
+   "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconsole.log([...input].reverse().join(''));\n"
+  }
+ },
+ {
+  "slug": "largest-number",
+  "title": "Largest Number",
+  "difficulty": "easy",
+  "category": "Arrays",
+  "xp": 20,
+  "checker": "lines",
+  "body": {
+   "statement": "Find the largest number in a list.",
+   "inputSpec": "One line of 1 to 1000 integers separated by spaces.",
+   "outputSpec": "The largest one.",
+   "hints": [
+    "Start with the first value, not zero: every number may be negative."
+   ],
+   "starters": {
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Read the input, then print your answer.\n\tfmt.Println()\n}\n",
+    "python": "# Read the input with input(), then print your answer.\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n",
+    "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n"
+   }
+  },
+  "tests": [
+   {
+    "input": "3 9 2",
+    "expected": "9",
+    "hidden": false
+   },
+   {
+    "input": "-5 -2 -9",
+    "expected": "-2",
+    "hidden": false
+   },
+   {
+    "input": "7",
+    "expected": "7",
+    "hidden": true
+   },
+   {
+    "input": "1 1 1",
+    "expected": "1",
+    "hidden": true
+   },
+   {
+    "input": "100 -100 50 99",
+    "expected": "100",
+    "hidden": true
+   }
+  ],
+  "solutions": {
+   "go": "package main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar best, x int\n\tfmt.Scan(&best)\n\tfor {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\tbest = max(best, x)\n\t}\n\tfmt.Println(best)\n}\n",
+   "python": "print(max(map(int, input().split())))\n",
+   "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconsole.log(Math.max(...input.split(' ').map(Number)));\n",
+   "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconsole.log(Math.max(...input.split(' ').map(Number)));\n"
+  }
+ },
+ {
+  "slug": "count-vowels",
+  "title": "Count the Vowels",
+  "difficulty": "easy",
+  "category": "Strings",
+  "xp": 20,
+  "checker": "lines",
+  "body": {
+   "statement": "Count the vowels (a, e, i, o, u, upper or lower case) in a line.",
+   "inputSpec": "One line of text.",
+   "outputSpec": "The number of vowels.",
+   "hints": [
+    "Lower-case the text first."
+   ],
+   "starters": {
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Read the input, then print your answer.\n\tfmt.Println()\n}\n",
+    "python": "# Read the input with input(), then print your answer.\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n",
+    "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n"
+   }
+  },
+  "tests": [
+   {
+    "input": "Hello World",
+    "expected": "3",
+    "hidden": false
+   },
+   {
+    "input": "PROGRAMMING",
+    "expected": "3",
+    "hidden": false
+   },
+   {
+    "input": "rhythm",
+    "expected": "0",
+    "hidden": true
+   },
+   {
+    "input": "aeiouAEIOU",
+    "expected": "10",
+    "hidden": true
+   },
+   {
+    "input": "Nairobi is sunny",
+    "expected": "6",
+    "hidden": true
+   }
+  ],
+  "solutions": {
+   "go": "package main\n\nimport (\n\t\"bufio\"\n\t\"fmt\"\n\t\"os\"\n\t\"strings\"\n)\n\nfunc main() {\n\ts, _ := bufio.NewReader(os.Stdin).ReadString('\\n')\n\ts = strings.TrimRight(s, \"\\r\\n\")\n\tn := 0\n\tfor _, c := range strings.ToLower(s) {\n\t\tif strings.ContainsRune(\"aeiou\", c) {\n\t\t\tn++\n\t\t}\n\t}\n\tfmt.Println(n)\n}\n",
+   "python": "print(sum(c in 'aeiou' for c in input().lower()))\n",
+   "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconsole.log((input.match(/[aeiou]/gi) || []).length);\n",
+   "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconsole.log((input.match(/[aeiou]/gi) || []).length);\n"
+  }
+ },
+ {
+  "slug": "average",
+  "title": "Average Score",
+  "difficulty": "easy",
+  "category": "Functions",
+  "xp": 20,
+  "checker": "float",
+  "body": {
+   "statement": "Compute the average of some scores. Answers within 0.000001 are accepted.",
+   "inputSpec": "One line of integers separated by spaces.",
+   "outputSpec": "The average.",
+   "hints": [
+    "Use floating-point division."
+   ],
+   "starters": {
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Read the input, then print your answer.\n\tfmt.Println()\n}\n",
+    "python": "# Read the input with input(), then print your answer.\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n",
+    "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n"
+   }
+  },
+  "tests": [
+   {
+    "input": "2 4 6",
+    "expected": "4.0",
+    "hidden": false
+   },
+   {
+    "input": "1 2",
+    "expected": "1.5",
+    "hidden": false
+   },
+   {
+    "input": "10",
+    "expected": "10.0",
+    "hidden": true
+   },
+   {
+    "input": "1 1 2",
+    "expected": "1.3333333333333333",
+    "hidden": true
+   },
+   {
+    "input": "100 0 0",
+    "expected": "33.333333333333336",
+    "hidden": true
+   }
+  ],
+  "solutions": {
+   "go": "package main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tsum, n, x := 0, 0, 0\n\tfor {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\tsum += x\n\t\tn++\n\t}\n\tfmt.Println(float64(sum) / float64(n))\n}\n",
+   "python": "a = list(map(int, input().split()))\nprint(sum(a) / len(a))\n",
+   "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconst a = input.split(' ').map(Number);\nconsole.log(a.reduce((s, x) => s + x, 0) / a.length);\n",
+   "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconst a = input.split(' ').map(Number);\nconsole.log(a.reduce((s, x) => s + x, 0) / a.length);\n"
+  }
+ },
+ {
+  "slug": "balanced-brackets",
+  "title": "Balanced Brackets",
+  "difficulty": "intermediate",
+  "category": "Data structures",
+  "xp": 40,
+  "checker": "lines",
+  "body": {
+   "statement": "Decide whether every bracket is closed by the matching bracket in the right order.",
+   "inputSpec": "One non-empty line containing only ()[]{}.",
+   "outputSpec": "yes or no.",
+   "hints": [
+    "Use a stack."
+   ],
+   "starters": {
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Read the input, then print your answer.\n\tfmt.Println()\n}\n",
+    "python": "# Read the input with input(), then print your answer.\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n",
+    "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n"
+   }
+  },
+  "tests": [
+   {
+    "input": "([]{})",
+    "expected": "yes",
+    "hidden": false
+   },
+   {
+    "input": "([)]",
+    "expected": "no",
+    "hidden": false
+   },
+   {
+    "input": "((",
+    "expected": "no",
+    "hidden": true
+   },
+   {
+    "input": "}{",
+    "expected": "no",
+    "hidden": true
+   },
+   {
+    "input": "{[()()]}",
+    "expected": "yes",
+    "hidden": true
+   }
+  ],
+  "solutions": {
+   "go": "package main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar s string\n\tfmt.Scan(&s)\n\tst := []rune{}\n\tpair := map[rune]rune{')': '(', ']': '[', '}': '{'}\n\tfor _, c := range s {\n\t\topen, closing := pair[c]\n\t\tif !closing {\n\t\t\tst = append(st, c)\n\t\t} else if len(st) == 0 || st[len(st)-1] != open {\n\t\t\tfmt.Println(\"no\")\n\t\t\treturn\n\t\t} else {\n\t\t\tst = st[:len(st)-1]\n\t\t}\n\t}\n\tif len(st) == 0 {\n\t\tfmt.Println(\"yes\")\n\t} else {\n\t\tfmt.Println(\"no\")\n\t}\n}\n",
+   "python": "st = []\nfor c in input():\n    if c in '([{':\n        st.append(c)\n    elif not st or st.pop() + c not in ('()', '[]', '{}'):\n        print('no')\n        break\nelse:\n    print('no' if st else 'yes')\n",
+   "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconst st = [];\nlet ok = true;\nfor (const c of input) {\n  if ('([{'.includes(c)) st.push(c);\n  else if (!['()', '[]', '{}'].includes(st.pop() + c)) ok = false;\n}\nconsole.log(ok && st.length === 0 ? 'yes' : 'no');\n",
+   "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconst st: string[] = [];\nlet ok = true;\nfor (const c of input) {\n  if ('([{'.includes(c)) st.push(c);\n  else if (!['()', '[]', '{}'].includes(st.pop() + c)) ok = false;\n}\nconsole.log(ok && st.length === 0 ? 'yes' : 'no');\n"
+  }
+ },
+ {
+  "slug": "word-frequency",
+  "title": "Word Frequency",
+  "difficulty": "intermediate",
+  "category": "Data structures",
+  "xp": 40,
+  "checker": "lines",
+  "body": {
+   "statement": "Count how often each word appears. Print most frequent first; break ties alphabetically.",
+   "inputSpec": "One line of lower-case words separated by single spaces.",
+   "outputSpec": "One `word count` pair per line.",
+   "hints": [
+    "Use a map or dictionary, then sort its entries."
+   ],
+   "starters": {
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Read the input, then print your answer.\n\tfmt.Println()\n}\n",
+    "python": "# Read the input with input(), then print your answer.\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n",
+    "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n"
+   }
+  },
+  "tests": [
+   {
+    "input": "b a b c a b",
+    "expected": "b 3\na 2\nc 1",
+    "hidden": false
+   },
+   {
+    "input": "one",
+    "expected": "one 1",
+    "hidden": false
+   },
+   {
+    "input": "z y x",
+    "expected": "x 1\ny 1\nz 1",
+    "hidden": true
+   },
+   {
+    "input": "go go py py js",
+    "expected": "go 2\npy 2\njs 1",
+    "hidden": true
+   },
+   {
+    "input": "the cat the dog the end",
+    "expected": "the 3\ncat 1\ndog 1\nend 1",
+    "hidden": true
+   }
+  ],
+  "solutions": {
+   "go": "package main\n\nimport (\n\t\"bufio\"\n\t\"fmt\"\n\t\"os\"\n\t\"strings\"\n\t\"sort\"\n)\n\nfunc main() {\n\ts, _ := bufio.NewReader(os.Stdin).ReadString('\\n')\n\ts = strings.TrimRight(s, \"\\r\\n\")\n\tn := map[string]int{}\n\tfor _, w := range strings.Fields(s) {\n\t\tn[w]++\n\t}\n\tkeys := []string{}\n\tfor w := range n {\n\t\tkeys = append(keys, w)\n\t}\n\tsort.Slice(keys, func(i, j int) bool {\n\t\tif n[keys[i]] != n[keys[j]] {\n\t\t\treturn n[keys[i]] > n[keys[j]]\n\t\t}\n\t\treturn keys[i] < keys[j]\n\t})\n\tfor _, w := range keys {\n\t\tfmt.Println(w, n[w])\n\t}\n}\n",
+   "python": "from collections import Counter\nfor w, k in sorted(Counter(input().split()).items(), key=lambda p: (-p[1], p[0])):\n    print(w, k)\n",
+   "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconst n = {};\nfor (const w of input.split(' ')) n[w] = (n[w] || 0) + 1;\nfor (const w of Object.keys(n).sort((a, b) => n[b] - n[a] || (a < b ? -1 : 1))) console.log(w, n[w]);\n",
+   "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconst n: Record<string, number> = {};\nfor (const w of input.split(' ')) n[w] = (n[w] || 0) + 1;\nfor (const w of Object.keys(n).sort((a, b) => n[b] - n[a] || (a < b ? -1 : 1))) console.log(w, n[w]);\n"
+  }
+ },
+ {
+  "slug": "even-or-odd",
+  "title": "Even or Odd",
+  "difficulty": "beginner",
+  "category": "Conditions",
+  "xp": 10,
+  "checker": "lines",
+  "body": {
+   "statement": "Say whether a whole number is even or odd.",
+   "inputSpec": "One integer n, |n| ≤ 1,000,000.",
+   "outputSpec": "even or odd.",
+   "hints": [
+    "An even number leaves remainder 0 when divided by 2."
+   ],
+   "starters": {
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Read the input, then print your answer.\n\tfmt.Println()\n}\n",
+    "python": "# Read the input with input(), then print your answer.\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n",
+    "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n"
+   }
+  },
+  "tests": [
+   {
+    "input": "4",
+    "expected": "even",
+    "hidden": false
+   },
+   {
+    "input": "7",
+    "expected": "odd",
+    "hidden": false
+   },
+   {
+    "input": "0",
+    "expected": "even",
+    "hidden": true
+   },
+   {
+    "input": "-3",
+    "expected": "odd",
+    "hidden": true
+   },
+   {
+    "input": "-8",
+    "expected": "even",
+    "hidden": true
+   }
+  ],
+  "solutions": {
+   "go": "package main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar n int\n\tfmt.Scan(&n)\n\tif n%2 == 0 {\n\t\tfmt.Println(\"even\")\n\t} else {\n\t\tfmt.Println(\"odd\")\n\t}\n}\n",
+   "python": "print('even' if int(input()) % 2 == 0 else 'odd')\n",
+   "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconsole.log(Number(input) % 2 === 0 ? 'even' : 'odd');\n",
+   "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconsole.log(Number(input) % 2 === 0 ? 'even' : 'odd');\n"
+  }
+ },
+ {
+  "slug": "factorial",
+  "title": "Factorial",
+  "difficulty": "easy",
+  "category": "Loops",
+  "xp": 20,
+  "checker": "lines",
+  "body": {
+   "statement": "Print n! (n factorial): the product of 1 × 2 × … × n. 0! is 1.",
+   "inputSpec": "One integer n, 0 ≤ n ≤ 15.",
+   "outputSpec": "n!",
+   "hints": [
+    "Start with 1 and multiply by each number up to n."
+   ],
+   "starters": {
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Read the input, then print your answer.\n\tfmt.Println()\n}\n",
+    "python": "# Read the input with input(), then print your answer.\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n",
+    "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n"
+   }
+  },
+  "tests": [
+   {
+    "input": "5",
+    "expected": "120",
+    "hidden": false
+   },
+   {
+    "input": "0",
+    "expected": "1",
+    "hidden": false
+   },
+   {
+    "input": "10",
+    "expected": "3628800",
+    "hidden": true
+   },
+   {
+    "input": "15",
+    "expected": "1307674368000",
+    "hidden": true
+   },
+   {
+    "input": "1",
+    "expected": "1",
+    "hidden": true
+   }
+  ],
+  "solutions": {
+   "go": "package main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar n int\n\tfmt.Scan(&n)\n\tr := 1\n\tfor i := 2; i <= n; i++ {\n\t\tr *= i\n\t}\n\tfmt.Println(r)\n}\n",
+   "python": "r = 1\nfor i in range(2, int(input()) + 1):\n    r *= i\nprint(r)\n",
+   "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nlet r = 1;\nfor (let i = 2; i <= Number(input); i++) r *= i;\nconsole.log(r);\n",
+   "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nlet r = 1;\nfor (let i = 2; i <= Number(input); i++) r *= i;\nconsole.log(r);\n"
+  }
+ },
+ {
+  "slug": "palindrome",
+  "title": "Palindrome",
+  "difficulty": "easy",
+  "category": "Strings",
+  "xp": 20,
+  "checker": "lines",
+  "body": {
+   "statement": "Decide whether the line reads the same forwards and backwards. Compare exactly: case and spaces matter.",
+   "inputSpec": "One line of up to 1000 ASCII characters.",
+   "outputSpec": "yes or no.",
+   "hints": [
+    "Compare the text with its reverse."
+   ],
+   "starters": {
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Read the input, then print your answer.\n\tfmt.Println()\n}\n",
+    "python": "# Read the input with input(), then print your answer.\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n",
+    "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n"
+   }
+  },
+  "tests": [
+   {
+    "input": "racecar",
+    "expected": "yes",
+    "hidden": false
+   },
+   {
+    "input": "hello",
+    "expected": "no",
+    "hidden": false
+   },
+   {
+    "input": "a",
+    "expected": "yes",
+    "hidden": true
+   },
+   {
+    "input": "abBA",
+    "expected": "no",
+    "hidden": true
+   },
+   {
+    "input": "step on no pets",
+    "expected": "yes",
+    "hidden": true
+   }
+  ],
+  "solutions": {
+   "go": "package main\n\nimport (\n\t\"bufio\"\n\t\"fmt\"\n\t\"os\"\n\t\"strings\"\n)\n\nfunc main() {\n\ts, _ := bufio.NewReader(os.Stdin).ReadString('\\n')\n\ts = strings.TrimRight(s, \"\\r\\n\")\n\tr := []rune(s)\n\tfor i, j := 0, len(r)-1; i < j; i, j = i+1, j-1 {\n\t\tif r[i] != r[j] {\n\t\t\tfmt.Println(\"no\")\n\t\t\treturn\n\t\t}\n\t}\n\tfmt.Println(\"yes\")\n}\n",
+   "python": "s = input()\nprint('yes' if s == s[::-1] else 'no')\n",
+   "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconsole.log([...input].reverse().join('') === input ? 'yes' : 'no');\n",
+   "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconsole.log([...input].reverse().join('') === input ? 'yes' : 'no');\n"
+  }
+ },
+ {
+  "slug": "gcd",
+  "title": "Greatest Common Divisor",
+  "difficulty": "easy",
+  "category": "Functions",
+  "xp": 25,
+  "checker": "lines",
+  "body": {
+   "statement": "Find the largest number that divides both a and b.",
+   "inputSpec": "One line with two positive integers up to 1,000,000,000.",
+   "outputSpec": "Their greatest common divisor.",
+   "hints": [
+    "Euclid: gcd(a, b) = gcd(b, a mod b), and gcd(a, 0) = a."
+   ],
+   "starters": {
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Read the input, then print your answer.\n\tfmt.Println()\n}\n",
+    "python": "# Read the input with input(), then print your answer.\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n",
+    "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n"
+   }
+  },
+  "tests": [
+   {
+    "input": "12 18",
+    "expected": "6",
+    "hidden": false
+   },
+   {
+    "input": "17 5",
+    "expected": "1",
+    "hidden": false
+   },
+   {
+    "input": "100 10",
+    "expected": "10",
+    "hidden": true
+   },
+   {
+    "input": "1000000000 999999999",
+    "expected": "1",
+    "hidden": true
+   },
+   {
+    "input": "7 7",
+    "expected": "7",
+    "hidden": true
+   }
+  ],
+  "solutions": {
+   "go": "package main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar a, b int\n\tfmt.Scan(&a, &b)\n\tfor b != 0 {\n\t\ta, b = b, a%b\n\t}\n\tfmt.Println(a)\n}\n",
+   "python": "a, b = map(int, input().split())\nwhile b:\n    a, b = b, a % b\nprint(a)\n",
+   "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nlet [a, b] = input.split(' ').map(Number);\nwhile (b) [a, b] = [b, a % b];\nconsole.log(a);\n",
+   "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nlet [a, b] = input.split(' ').map(Number);\nwhile (b) [a, b] = [b, a % b];\nconsole.log(a);\n"
+  }
+ },
+ {
+  "slug": "prime-check",
+  "title": "Prime Check",
+  "difficulty": "intermediate",
+  "category": "Algorithms",
+  "xp": 35,
+  "checker": "lines",
+  "body": {
+   "statement": "Decide whether n is a prime number (greater than 1 with no divisors other than 1 and itself).",
+   "inputSpec": "One integer n, 0 ≤ n ≤ 1,000,000.",
+   "outputSpec": "yes or no.",
+   "hints": [
+    "You only need to test divisors up to the square root of n."
+   ],
+   "starters": {
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Read the input, then print your answer.\n\tfmt.Println()\n}\n",
+    "python": "# Read the input with input(), then print your answer.\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n",
+    "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n"
+   }
+  },
+  "tests": [
+   {
+    "input": "7",
+    "expected": "yes",
+    "hidden": false
+   },
+   {
+    "input": "1",
+    "expected": "no",
+    "hidden": false
+   },
+   {
+    "input": "97",
+    "expected": "yes",
+    "hidden": true
+   },
+   {
+    "input": "999983",
+    "expected": "yes",
+    "hidden": true
+   },
+   {
+    "input": "1000000",
+    "expected": "no",
+    "hidden": true
+   }
+  ],
+  "solutions": {
+   "go": "package main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar n int\n\tfmt.Scan(&n)\n\tif n < 2 {\n\t\tfmt.Println(\"no\")\n\t\treturn\n\t}\n\tfor d := 2; d*d <= n; d++ {\n\t\tif n%d == 0 {\n\t\t\tfmt.Println(\"no\")\n\t\t\treturn\n\t\t}\n\t}\n\tfmt.Println(\"yes\")\n}\n",
+   "python": "n = int(input())\nprint('yes' if n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1)) else 'no')\n",
+   "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconst n = Number(input);\nlet prime = n > 1;\nfor (let d = 2; d * d <= n; d++) if (n % d === 0) prime = false;\nconsole.log(prime ? 'yes' : 'no');\n",
+   "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconst n = Number(input);\nlet prime = n > 1;\nfor (let d = 2; d * d <= n; d++) if (n % d === 0) prime = false;\nconsole.log(prime ? 'yes' : 'no');\n"
+  }
+ },
+ {
+  "slug": "fibonacci",
+  "title": "Fibonacci Number",
+  "difficulty": "intermediate",
+  "category": "Recursion",
+  "xp": 35,
+  "checker": "lines",
+  "body": {
+   "statement": "Print the nth Fibonacci number, where F(0) = 0, F(1) = 1 and F(n) = F(n-1) + F(n-2).",
+   "inputSpec": "One integer n, 0 ≤ n ≤ 50.",
+   "outputSpec": "F(n).",
+   "hints": [
+    "A loop that keeps the last two values is fast. Plain recursion is far too slow for n = 50."
+   ],
+   "starters": {
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Read the input, then print your answer.\n\tfmt.Println()\n}\n",
+    "python": "# Read the input with input(), then print your answer.\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n",
+    "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n"
+   }
+  },
+  "tests": [
+   {
+    "input": "10",
+    "expected": "55",
+    "hidden": false
+   },
+   {
+    "input": "0",
+    "expected": "0",
+    "hidden": false
+   },
+   {
+    "input": "1",
+    "expected": "1",
+    "hidden": true
+   },
+   {
+    "input": "50",
+    "expected": "12586269025",
+    "hidden": true
+   },
+   {
+    "input": "30",
+    "expected": "832040",
+    "hidden": true
+   }
+  ],
+  "solutions": {
+   "go": "package main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar n int\n\tfmt.Scan(&n)\n\ta, b := 0, 1\n\tfor i := 0; i < n; i++ {\n\t\ta, b = b, a+b\n\t}\n\tfmt.Println(a)\n}\n",
+   "python": "a, b = 0, 1\nfor _ in range(int(input())):\n    a, b = b, a + b\nprint(a)\n",
+   "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nlet a = 0, b = 1;\nfor (let i = 0; i < Number(input); i++) [a, b] = [b, a + b];\nconsole.log(a);\n",
+   "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nlet a = 0, b = 1;\nfor (let i = 0; i < Number(input); i++) [a, b] = [b, a + b];\nconsole.log(a);\n"
+  }
+ },
+ {
+  "slug": "sort-numbers",
+  "title": "Sort Numbers",
+  "difficulty": "intermediate",
+  "category": "Arrays",
+  "xp": 30,
+  "checker": "lines",
+  "body": {
+   "statement": "Sort a list of integers from smallest to largest.",
+   "inputSpec": "One line of 1 to 1000 integers separated by spaces.",
+   "outputSpec": "The sorted integers on one line, separated by spaces.",
+   "hints": [
+    "Convert to numbers before sorting, or 10 will sort before 9."
+   ],
+   "starters": {
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Read the input, then print your answer.\n\tfmt.Println()\n}\n",
+    "python": "# Read the input with input(), then print your answer.\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n",
+    "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n"
+   }
+  },
+  "tests": [
+   {
+    "input": "3 1 2",
+    "expected": "1 2 3",
+    "hidden": false
+   },
+   {
+    "input": "5",
+    "expected": "5",
+    "hidden": false
+   },
+   {
+    "input": "10 9 -1 0",
+    "expected": "-1 0 9 10",
+    "hidden": true
+   },
+   {
+    "input": "2 2 1 1",
+    "expected": "1 1 2 2",
+    "hidden": true
+   },
+   {
+    "input": "100 -100 50 -50 0",
+    "expected": "-100 -50 0 50 100",
+    "hidden": true
+   }
+  ],
+  "solutions": {
+   "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"sort\"\n)\n\nfunc main() {\n\tvar nums []int\n\tfor {\n\t\tvar x int\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\tnums = append(nums, x)\n\t}\n\tsort.Ints(nums)\n\tfor i, x := range nums {\n\t\tif i > 0 {\n\t\t\tfmt.Print(\" \")\n\t\t}\n\t\tfmt.Print(x)\n\t}\n\tfmt.Println()\n}\n",
+   "python": "print(*sorted(map(int, input().split())))\n",
+   "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconsole.log(input.split(' ').map(Number).sort((a, b) => a - b).join(' '));\n",
+   "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconsole.log(input.split(' ').map(Number).sort((a, b) => a - b).join(' '));\n"
+  }
+ },
+ {
+  "slug": "digit-sum",
+  "title": "Sum of Digits",
+  "difficulty": "easy",
+  "category": "Strings",
+  "xp": 20,
+  "checker": "lines",
+  "body": {
+   "statement": "Add up the digits of a non-negative integer.",
+   "inputSpec": "One non-negative integer of up to 18 digits.",
+   "outputSpec": "The sum of its digits.",
+   "hints": [
+    "Treat the number as text and add each character as a digit."
+   ],
+   "starters": {
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Read the input, then print your answer.\n\tfmt.Println()\n}\n",
+    "python": "# Read the input with input(), then print your answer.\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n",
+    "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Print your answer with console.log.\n"
+   }
+  },
+  "tests": [
+   {
+    "input": "123",
+    "expected": "6",
+    "hidden": false
+   },
+   {
+    "input": "0",
+    "expected": "0",
+    "hidden": false
+   },
+   {
+    "input": "999999999999999999",
+    "expected": "162",
+    "hidden": true
+   },
+   {
+    "input": "1000",
+    "expected": "1",
+    "hidden": true
+   },
+   {
+    "input": "40302",
+    "expected": "9",
+    "hidden": true
+   }
+  ],
+  "solutions": {
+   "go": "package main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar s string\n\tfmt.Scan(&s)\n\tt := 0\n\tfor _, c := range s {\n\t\tt += int(c - '0')\n\t}\n\tfmt.Println(t)\n}\n",
+   "python": "print(sum(map(int, input())))\n",
+   "javascript": "const input = require('fs').readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconsole.log([...input].reduce((t, c) => t + Number(c), 0));\n",
+   "typescript": "import { readFileSync } from 'fs';\nconst input: string = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\nconsole.log([...input].reduce((t, c) => t + Number(c), 0));\n"
+  }
+ }
+]

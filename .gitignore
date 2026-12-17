@@ -1,0 +1,27 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+apps/web/public/vs/
+next-env.d.ts
+*.tsbuildinfo
+/api
+/worker
+*.exe
+*.test
+
+# Local data and logs
+*.rdb
+*.log
+*.dump
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
