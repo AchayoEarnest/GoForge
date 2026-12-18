@@ -1,27 +1,83 @@
-# Secrets and local configuration
+# ---------- Secrets and local configuration ----------
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.crt
+secrets/
+credentials*.json
 
-# Dependencies and build output
+# ---------- Node / Next.js ----------
 node_modules/
 .next/
 out/
-apps/web/public/vs/
+.turbo/
+.vercel/
+.npm/
+.eslintcache
 next-env.d.ts
 *.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+# Monaco editor is copied here by scripts/copy-monaco.mjs on install/build
+apps/web/public/vs/
+coverage/
+
+# ---------- Go ----------
 /api
 /worker
+/bin/
+/dist/
 *.exe
 *.test
+*.out
+*.prof
+vendor/
+go.work
+go.work.sum
 
-# Local data and logs
+# ---------- Python (helper scripts) ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---------- Local runtime data ----------
 *.rdb
+*.aof
 *.log
 *.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+tmp/
+temp/
+goforge-local/
+redis-stable/
+redis-stable.tar.gz
+postgres-data/
+pgdata/
+uploads/
 
-# Editors and operating systems
+# ---------- Packaged / downloaded files ----------
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# ---------- Editors and operating systems ----------
 .vscode/
 .idea/
+*.swp
+*.swo
+*~
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
 Thumbs.db
+Desktop.ini

@@ -30,6 +30,28 @@ On Windows without `make`, run the image loop from the Makefile by hand:
 > (the development environment could not reach Docker Hub). Expect to fix small
 > issues on first run. Do not expose this setup to the internet.
 
+## Run without Docker (macOS or Linux, your own machine only)
+
+Install Go 1.24+, Node 22, Python 3, PostgreSQL 16 and Redis (on a Mac:
+`brew install go node@22 python postgresql@16 redis`), start the two services,
+create a database, then from the project folder:
+
+```sh
+export DATABASE_URL='postgres://USER:PASSWORD@127.0.0.1:5432/goforge'
+export APP_ORIGIN=http://localhost:3000 SECURE_COOKIES=false DEV_SHOW_VERIFY_LINK=true
+export SEED_DEMO=true DEMO_PASSWORD='at-least-10-characters'
+export SANDBOX_MODE=local LOCAL_UNSAFE_OK=I-understand-this-is-not-a-sandbox
+(cd apps/web && npm install && npm run build)
+go run ./cmd/api        # terminal 1
+go run ./cmd/worker     # terminal 2 (same exports)
+(cd apps/web && npm start)   # terminal 3
+```
+
+**Local mode is not a sandbox.** Programs run as you, with your files and network,
+and no memory limit; only the time limit and output cap still apply. Never use it
+for anyone else's code or on a server. Run both `go run` commands from the project
+folder so TypeScript finds its type definitions.
+
 ## Layout
 
 | Path | Contents |

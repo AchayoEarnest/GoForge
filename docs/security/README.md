@@ -13,6 +13,9 @@ writing to the root filesystem, identity and capabilities, environment secrets,
 hidden-test redaction, path traversal, cross-user job access, cross-origin writes.
 (Tested with a locally assembled image, on one Linux host with cgroup v1.)
 
+## Local mode
+`SANDBOX_MODE=local` runs code with no isolation (see README). It needs an explicit acknowledgement variable and the worker logs a warning. It is tested for correct results, not for containment.
+
 ## Limitations. Read before any public deployment
 - Containers share the host kernel. A kernel or runtime bug can escape. Use
   gVisor (`SANDBOX_RUNTIME=runsc`, untested) or microVMs, on dedicated hosts.

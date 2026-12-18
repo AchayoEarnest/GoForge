@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"goforge/internal/app"
+	"goforge/internal/sandbox"
 )
 
 func main() {
@@ -21,6 +22,9 @@ func main() {
 	if err != nil {
 		slog.Error("startup", "err", err)
 		os.Exit(1)
+	}
+	if sandbox.LocalMode() {
+		slog.Warn("LOCAL MODE: programs run on this machine with NO isolation. Never expose this to other people.")
 	}
 	slots, err := strconv.Atoi(app.Env("WORKER_CONCURRENCY", "2"))
 	if err != nil || slots < 1 {

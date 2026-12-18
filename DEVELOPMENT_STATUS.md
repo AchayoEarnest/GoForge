@@ -47,6 +47,13 @@ access, ranking), discussions and admin. Production web build and type check
 pass. A manual browser walkthrough passed for the main flows and the new pages
 (not part of the repository). No frontend unit or accessibility tests exist.
 
+## Local (no Docker) mode
+Added `internal/sandbox/local.go`: unsandboxed execution for one person's own
+machine, enabled by `SANDBOX_MODE=local` plus an acknowledgement variable.
+Verified on Linux: language, lesson, starter and full end-to-end tests pass, and
+the worker cross-compiles for macOS (arm64). Not run on a Mac. Containment tests
+do not apply to it.
+
 ## Not verified
 - `runtimes/*/Dockerfile`, `infrastructure/docker/*`, `docker-compose.yml`
   (syntax only), the CI workflow. Docker Hub was unreachable, so tests used an

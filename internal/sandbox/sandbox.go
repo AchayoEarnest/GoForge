@@ -32,8 +32,9 @@ type Result struct {
 }
 
 type Box struct {
-	name string
-	once sync.Once
+	name  string
+	local string // set in unsandboxed local mode
+	once  sync.Once
 }
 
 var env = []string{"HOME=/tmp", "GOCACHE=/tmp/gocache", "GOPATH=/tmp/gopath", "GOTMPDIR=/tmp", "GOTOOLCHAIN=local",
@@ -42,6 +43,9 @@ var env = []string{"HOME=/tmp", "GOCACHE=/tmp/gocache", "GOPATH=/tmp/gopath", "G
 // Start creates an idle container. The caller must Close it.
 // lifetime bounds how long the container survives even if the worker dies.
 func Start(ctx context.Context, image string, memoryMB int, lifetime time.Duration) (*Box, error) {
+	if LocalMode() {
+		return startLocal()
+	}
 	b := make([]byte, 8)
 	rand.Read(b)
 	box := &Box{name: "gf-job-" + hex.EncodeToString(b)}
@@ -71,6 +75,10 @@ func Start(ctx context.Context, image string, memoryMB int, lifetime time.Durati
 
 func (b *Box) Close() {
 	b.once.Do(func() {
+		if b.local != "" {
+			os.RemoveAll(b.local)
+			return
+		}
 		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 		defer cancel()
 		exec.CommandContext(ctx, "docker", "rm", "-f", b.name).Run()
@@ -79,6 +87,9 @@ func (b *Box) Close() {
 
 // Put streams source files into the container's temporary work directory.
 func (b *Box) Put(ctx context.Context, files []language.File) error {
+	if b.local != "" {
+		return b.putLocal(files)
+	}
 	var buf bytes.Buffer
 	w := tar.NewWriter(&buf)
 	dirs := map[string]bool{}
@@ -135,6 +146,9 @@ func (c *capped) Write(p []byte) (int, error) {
 // Exec runs one command. On timeout or excess output the container is removed,
 // which kills every process in it; the Box cannot be used afterwards.
 func (b *Box) Exec(ctx context.Context, argv []string, stdin string, timeout time.Duration) (Result, error) {
+	if b.local != "" {
+		return b.execLocal(ctx, argv, stdin, timeout)
+	}
 	tctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	cmd := exec.CommandContext(tctx, "docker", append([]string{"exec", "-i", b.name}, argv...)...)
