@@ -27,12 +27,14 @@ type SeedLesson struct {
 	Example   string         `json:"example"`
 	Output    string         `json:"output"`
 	Challenge string         `json:"challenge"`
+	More      []string       `json:"more"`
 	Quiz      []SeedQuestion `json:"quiz"`
 }
 
 type SeedCourse struct {
 	Slug     string       `json:"slug"`
 	Language string       `json:"language"`
+	Level    string       `json:"level"`
 	Title    string       `json:"title"`
 	Summary  string       `json:"summary"`
 	Lessons  []SeedLesson `json:"lessons"`
@@ -54,14 +56,14 @@ func seedCourses(ctx context.Context, tx *sql.Tx) error {
 	}
 	for ci, c := range courses {
 		var courseID int64
-		err := tx.QueryRowContext(ctx, `INSERT INTO courses (slug,language,title,summary,position) VALUES ($1,$2,$3,$4,$5)
+		err := tx.QueryRowContext(ctx, `INSERT INTO courses (slug,language,title,summary,position,level) VALUES ($1,$2,$3,$4,$5,$6)
 			ON CONFLICT (slug) DO UPDATE SET language=EXCLUDED.language, title=EXCLUDED.title, summary=EXCLUDED.summary,
-			position=EXCLUDED.position RETURNING id`, c.Slug, c.Language, c.Title, c.Summary, ci).Scan(&courseID)
+			position=EXCLUDED.position, level=EXCLUDED.level RETURNING id`, c.Slug, c.Language, c.Title, c.Summary, ci, c.Level).Scan(&courseID)
 		if err != nil {
 			return err
 		}
 		for li, l := range c.Lessons {
-			body, err := json.Marshal(map[string]string{"text": l.Text, "example": l.Example, "output": l.Output, "challenge": l.Challenge})
+			body, err := json.Marshal(map[string]any{"text": l.Text, "example": l.Example, "output": l.Output, "challenge": l.Challenge, "more": append([]string{}, l.More...)})
 			if err != nil {
 				return err
 			}

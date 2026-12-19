@@ -9,9 +9,9 @@ Last updated: 17 December 2026. Read this and check the code before continuing.
 | 1 Foundation | Partial | Monorepo, Next.js, Go API, PostgreSQL, Redis, migrations, register/verify/login/logout, password reset, password change, SMTP email (untested against a real provider), data export, account deletion, admin role | OAuth, avatars, fine-grained permissions, shadcn/ui |
 | 2 Execution | Mostly | Job model, queue, adapters, worker, limits, cancellation, idempotency, heartbeat, isolation tests | Metrics, memory-usage reporting, stronger isolation, fair scheduling beyond a per-user cap |
 | 3 Go and IDE | Partial | Monaco, multiple files, stdin, diagnostics, gofmt, server-saved projects with history and zip download | Folders, rename, resizable panels, go vet, live diagnostics |
-| 4-6 Python, JS, TS | Partial | Run, diagnostics, graded tests, beginner course each | Ruff, pytest, ESLint, Prettier, formatters, browser/DOM sandbox, intermediate courses |
-| 7 Learning | Partial | 4 beginner courses (24 lessons), quizzes, progress, lesson XP, course certificates | Intermediate and advanced content, learning paths, video/documents, authoring UI |
-| 8 Challenges and assessment | Partial | 16 challenges in 4 languages, hidden tests, grading, admin challenge creation with scheduled release, class assignments | Timed exams, attempt limits, grading policies, the 85-challenge seed target (16 exist) |
+| 4-6 Python, JS, TS | Partial | Run, diagnostics, graded tests, beginner, intermediate and advanced course each | Ruff, pytest, ESLint, Prettier, formatters, browser/DOM sandbox |
+| 7 Learning | Partial | 12 courses (beginner, intermediate and advanced in each language; 100 lessons) with levels, quizzes, links to practice challenges, progress, lesson XP, course certificates | More advanced topics, learning paths, video/documents, authoring UI |
+| 8 Challenges and assessment | Partial | 38 challenges in 4 languages, hidden tests, grading, admin challenge creation with scheduled release, class assignments | Timed exams, attempt limits, grading policies, the 85-challenge seed target (38 exist) |
 | 9 Gamification | Partial | XP ledger, levels, 7 achievements, streaks, all-time and class leaderboards, opt-out | Missions, daily/weekly/language boards |
 | 10 Projects | Partial | Saved multi-file projects, versions, export | Templates, milestones, instructor review, portfolios |
 | 11 Institutions | Partial | Organisations, instructor and class join codes, classes, assignments, instructor view of assigned work, feedback, tenant isolation tests | Departments, cohorts, branding, reports, institution roles beyond admin/instructor/student, bulk student provisioning |
@@ -38,8 +38,8 @@ Last updated: 17 December 2026. Read this and check the code before continuing.
 
 ## Tests (17 December 2026)
 All pass: unit tests; sandbox attacks (timeout, memory, fork bomb, output flood,
-network, read-only filesystem, privileges, secrets); 24 lesson examples and all
-starters; every reference solution (16 challenges x 4 languages); and an
+network, read-only filesystem, privileges, secrets); 100 lesson examples and all
+starters; every reference solution (30 challenges x 4 languages); and an
 end-to-end HTTP suite covering registration, grading, XP, quizzes, projects,
 password reset, deletion, institutions (cross-tenant access returns 404),
 assignments and feedback, notifications, certificates, competitions (early

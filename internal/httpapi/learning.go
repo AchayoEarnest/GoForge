@@ -12,21 +12,21 @@ import (
 
 func (s *server) learningRoutes(auth authed) {
 	auth("GET /api/v1/courses", func(r *http.Request, u user) (any, error) {
-		return s.rowsAsMaps(r.Context(), `SELECT c.slug, c.language, c.title, c.summary, count(l.id)::int AS lessons,
+		return s.rowsAsMaps(r.Context(), `SELECT c.slug, c.language, c.level, c.title, c.summary, count(l.id)::int AS lessons,
 			count(p.lesson_id)::int AS completed FROM courses c JOIN lessons l ON l.course_id=c.id
 			LEFT JOIN lesson_progress p ON p.lesson_id=l.id AND p.user_id=$1 GROUP BY c.id ORDER BY c.position`, u.ID)
 	})
 	auth("GET /api/v1/courses/{course}", func(r *http.Request, u user) (any, error) {
-		var title, summary, lang string
-		err := s.DB.QueryRowContext(r.Context(), "SELECT title,summary,language FROM courses WHERE slug=$1", r.PathValue("course")).
-			Scan(&title, &summary, &lang)
+		var title, summary, lang, level string
+		err := s.DB.QueryRowContext(r.Context(), "SELECT title,summary,language,level FROM courses WHERE slug=$1", r.PathValue("course")).
+			Scan(&title, &summary, &lang, &level)
 		if err != nil {
 			return nil, err
 		}
 		lessons, err := s.rowsAsMaps(r.Context(), `SELECT l.slug, l.module, l.title,
 			EXISTS(SELECT 1 FROM lesson_progress p WHERE p.lesson_id=l.id AND p.user_id=$1) AS completed
 			FROM lessons l JOIN courses c ON c.id=l.course_id WHERE c.slug=$2 ORDER BY l.position`, u.ID, r.PathValue("course"))
-		return map[string]any{"title": title, "summary": summary, "language": lang, "lessons": lessons}, err
+		return map[string]any{"title": title, "summary": summary, "language": lang, "level": level, "lessons": lessons}, err
 	})
 	lessonID := func(r *http.Request) (id int64, err error) {
 		err = s.DB.QueryRowContext(r.Context(), `SELECT l.id FROM lessons l JOIN courses c ON c.id=l.course_id

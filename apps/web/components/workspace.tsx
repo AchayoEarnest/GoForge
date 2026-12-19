@@ -153,7 +153,7 @@ function Session({ storageKey, challenge, starters, saved, lang, languages, setL
           ))}
           <button className="px-3 py-1 text-muted" onClick={addFile}>+ File</button>
         </div>
-        <Editor height="420px" theme={theme} path={`${key}/${file.name}`} language={lang.id} value={file.content}
+        <Editor height="max(420px, 62dvh)" theme={theme} path={`${key}/${file.name}`} language={lang.id} value={file.content}
           onChange={(v) => edit(v ?? "")} beforeMount={configureEditor} onMount={onMount} options={{ minimap: { enabled: false }, fontSize, automaticLayout: true, scrollBeyondLastLine: false }} />
       </div>
       <label className="block text-sm">Standard input (used by Run)

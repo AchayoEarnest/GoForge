@@ -9,7 +9,7 @@ import { useApi } from "@/lib/use-api";
 
 interface Lesson {
   title: string; language: string; completed: boolean;
-  body: { text: string; example: string; output: string; challenge: string };
+  body: { text: string; example: string; output: string; challenge: string; more?: string[] };
   quiz: { prompt: string; options: string[] }[];
 }
 interface Result { passed: boolean; xpAwarded: number; results: { correct: boolean; explanation?: string }[] }
@@ -39,6 +39,11 @@ function LessonView({ course, lesson }: { course: string; lesson: string }) {
         {l.body.text.split("\n\n").map((p, i) => <p key={i}>{rich(p)}</p>)}
         <div className="card text-sm"><p className="text-muted">The example prints</p><pre className="overflow-x-auto">{l.body.output}</pre></div>
         <Quiz url={`${base}/lessons/${encodeURIComponent(lesson)}/quiz`} questions={l.quiz} />
+        {!!l.body.more?.length && (
+          <p className="text-sm text-muted">More practice:{" "}
+            {l.body.more.map((s, i) => <span key={s}>{i > 0 && ", "}<Link className="text-accent" href={`/challenges/${s}`}>{s.replace(/-/g, " ")}</Link></span>)}
+          </p>
+        )}
         <div className="flex flex-wrap gap-2">
           {l.body.challenge && <Link className="btn-ghost" href={`/challenges/${l.body.challenge}`}>Practise: related challenge</Link>}
           {next && <Link className="btn-ghost" href={`/learn/${course}/${next.slug}`}>Next lesson: {next.title} →</Link>}

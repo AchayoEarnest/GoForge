@@ -2,6 +2,7 @@
  {
   "slug": "go-beginner",
   "language": "go",
+  "level": "beginner",
   "title": "Go for Beginners",
   "summary": "Write, compile and run your first Go programs.",
   "lessons": [
@@ -196,6 +197,7 @@
  {
   "slug": "python-beginner",
   "language": "python",
+  "level": "beginner",
   "title": "Python for Beginners",
   "summary": "Start programming with clear, readable Python.",
   "lessons": [
@@ -390,6 +392,7 @@
  {
   "slug": "javascript-beginner",
   "language": "javascript",
+  "level": "beginner",
   "title": "JavaScript for Beginners",
   "summary": "Learn the language of the web, running on Node.js.",
   "lessons": [
@@ -584,6 +587,7 @@
  {
   "slug": "typescript-beginner",
   "language": "typescript",
+  "level": "beginner",
   "title": "TypeScript for Beginners",
   "summary": "JavaScript with types that catch mistakes early.",
   "lessons": [
@@ -772,6 +776,2590 @@
      }
     ],
     "challenge": "word-frequency"
+   }
+  ]
+ },
+ {
+  "slug": "go-intermediate",
+  "language": "go",
+  "level": "intermediate",
+  "title": "Go Intermediate: Algorithms and Data",
+  "summary": "Strings, sorting, sets, number puzzles, recursion and dynamic programming in Go.",
+  "lessons": [
+   {
+    "slug": "text-processing",
+    "module": "Strings and text",
+    "title": "Splitting, joining and sorting text",
+    "text": "Text is a sequence of characters. Splitting breaks a line into words, and joining glues pieces back together with a separator between them.\n\nSorting the letters of a word gives it a fingerprint: two words are anagrams exactly when their sorted letters are equal.\n\nIn Go, `strings.Fields` splits on any whitespace and `strings.Join` glues the pieces back. Strings cannot be changed, so convert a word to a byte slice with `[]byte(word)` before sorting its letters with `sort.Slice`.",
+    "example": "package main\n\nimport (\n\t\"fmt\"\n\t\"sort\"\n\t\"strings\"\n)\n\nfunc main() {\n\twords := strings.Fields(\"the quick brown fox\")\n\tfmt.Println(len(words), strings.Join(words, \"-\"))\n\tletters := []byte(\"listen\")\n\tsort.Slice(letters, func(i, j int) bool { return letters[i] < letters[j] })\n\tfmt.Println(string(letters))\n}\n",
+    "output": "4 the-quick-brown-fox\neilnst\n",
+    "quiz": [
+     {
+      "prompt": "What does splitting the line \"a b c\" on spaces give?",
+      "options": [
+       "One piece: the whole line",
+       "Three pieces: a, b and c",
+       "Three numbers"
+      ],
+      "answer": 1,
+      "explanation": "Each space marks where one piece ends and the next begins."
+     },
+     {
+      "prompt": "Why does sorting letters help to detect anagrams?",
+      "options": [
+       "Anagrams have the same letters, so their sorted forms are equal",
+       "Sorted words are always shorter",
+       "Sorting removes repeated letters"
+      ],
+      "answer": 0,
+      "explanation": "Rearranging letters does not change which letters there are."
+     }
+    ],
+    "challenge": "anagram",
+    "more": [
+     "count-words"
+    ]
+   },
+   {
+    "slug": "grouping-runs",
+    "module": "Strings and text",
+    "title": "Counting runs of repeated characters",
+    "text": "A run is a stretch of the same character, like the three a's in `aaabcc`. To compress a string, walk through it while counting the length of the current run. When the next character is different, or the text ends, write down the character and its count and start counting again.\n\nThe trick is the end of the text: the last run has no different character after it, so handle that case in the same place.\n\nIn Go, indexing a string gives a byte, and `%c` prints a byte as a character. `strings.Builder` is the efficient way to build up the result.",
+    "example": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\ts := \"aaabcc\"\n\tvar sb strings.Builder\n\tcount := 1\n\tfor i := 1; i <= len(s); i++ {\n\t\tif i < len(s) && s[i] == s[i-1] {\n\t\t\tcount++\n\t\t\tcontinue\n\t\t}\n\t\tsb.WriteString(fmt.Sprintf(\"%c%d\", s[i-1], count))\n\t\tcount = 1\n\t}\n\tfmt.Println(sb.String())\n}\n",
+    "output": "a3b1c2\n",
+    "quiz": [
+     {
+      "prompt": "When do you write down a letter and its count?",
+      "options": [
+       "When the next letter is different or the text ends",
+       "Only once, at the end of the text",
+       "After every single letter"
+      ],
+      "answer": 0,
+      "explanation": "A run is finished exactly when the next character differs, or there is no next character."
+     },
+     {
+      "prompt": "What is \"zz\" compressed this way?",
+      "options": [
+       "z2",
+       "2z",
+       "zz"
+      ],
+      "answer": 0,
+      "explanation": "The character comes first and then the length of its run."
+     }
+    ],
+    "challenge": "run-length-encoding",
+    "more": []
+   },
+   {
+    "slug": "sorting",
+    "module": "Collections",
+    "title": "Sorting",
+    "text": "Sorting rearranges a list from smallest to largest. There is one trap: text sorts letter by letter, so `\"10\"` comes before `\"9\"` because the character `1` comes before `9`. Convert text to numbers before you sort numbers.\n\nSorting also simplifies puzzles with a few values. If you sort the three sides of a triangle, the longest side is always last, so one comparison tells you whether a triangle can exist.\n\nIn Go, `sort.Ints` and `sort.Strings` sort a slice in place. Use `strconv.Atoi` to turn text into an int.",
+    "example": "package main\n\nimport (\n\t\"fmt\"\n\t\"sort\"\n\t\"strings\"\n)\n\nfunc main() {\n\twords := []string{\"10\", \"9\", \"2\", \"33\"}\n\tsort.Strings(words)\n\tfmt.Println(strings.Join(words, \" \"))\n\tnums := []int{10, 9, 2, 33}\n\tsort.Ints(nums)\n\tfmt.Println(nums)\n}\n",
+    "output": "10 2 33 9\n[2 9 10 33]\n",
+    "quiz": [
+     {
+      "prompt": "In text order, which of \"10\" and \"9\" comes first?",
+      "options": [
+       "Neither, they are equal",
+       "\"10\", because \"1\" comes before \"9\"",
+       "\"9\", because nine is smaller than ten"
+      ],
+      "answer": 1,
+      "explanation": "Text is compared one character at a time, from the left."
+     },
+     {
+      "prompt": "How do you sort numbers that arrived as text?",
+      "options": [
+       "They cannot be sorted",
+       "Sort first, then convert",
+       "Convert them to numbers first, then sort"
+      ],
+      "answer": 2,
+      "explanation": "Once they are numbers, the order is numeric."
+     }
+    ],
+    "challenge": "sort-numbers",
+    "more": [
+     "triangle-type"
+    ]
+   },
+   {
+    "slug": "running-best",
+    "module": "Collections",
+    "title": "Finding the best so far",
+    "text": "You do not need to sort a list to find its largest value. Walk through it once and remember the best so far, replacing it whenever you meet something better.\n\nThe second largest value works the same way with two variables. When a number beats the largest, the old largest becomes the second. When it lies between the two, it replaces the second. Start from the first number of the list rather than 0, because every number might be negative.\n\nIn Go, give `second` a very small starting value such as `-1<<31`, and slice the list with `nums[1:]` to skip the first item you already used.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tnums := []int{4, 9, 7, 9, 2}\n\tfirst, second := nums[0], -1<<31\n\tfor _, n := range nums[1:] {\n\t\tif n > first {\n\t\t\tfirst, second = n, first\n\t\t} else if n < first && n > second {\n\t\t\tsecond = n\n\t\t}\n\t}\n\tfmt.Println(first, second)\n}\n",
+    "output": "9 7\n",
+    "quiz": [
+     {
+      "prompt": "Why start from the first number instead of 0 when looking for the largest?",
+      "options": [
+       "Every number in the list might be negative",
+       "It makes the loop faster",
+       "Zero is not a valid number"
+      ],
+      "answer": 0,
+      "explanation": "A start of 0 would beat a list of negative numbers."
+     },
+     {
+      "prompt": "In the example, why is the second 9 not counted as the second largest?",
+      "options": [
+       "Loops skip repeated numbers",
+       "Because it comes late in the list",
+       "It equals the largest, and the answer must be a different value"
+      ],
+      "answer": 2,
+      "explanation": "The checks use n < first, so a copy of the maximum is ignored."
+     }
+    ],
+    "challenge": "second-largest",
+    "more": [
+     "min-and-max"
+    ]
+   },
+   {
+    "slug": "sets",
+    "module": "Collections",
+    "title": "Sets and removing duplicates",
+    "text": "A set stores each value at most once and can answer \"have I seen this?\" almost instantly. A list has to be searched item by item.\n\nTo remove duplicates while keeping the original order, walk through the items and keep each one only the first time you see it, recording what you have seen in a set.\n\nGo has no built-in set. Use a `map[string]bool`: `seen[w] = true` records a word, and reading a missing key gives `false`.",
+    "example": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tseen := map[string]bool{}\n\tvar out []string\n\tfor _, w := range strings.Fields(\"a b a c b\") {\n\t\tif !seen[w] {\n\t\t\tseen[w] = true\n\t\t\tout = append(out, w)\n\t\t}\n\t}\n\tfmt.Println(strings.Join(out, \" \"), len(seen))\n}\n",
+    "output": "a b c 3\n",
+    "quiz": [
+     {
+      "prompt": "Why is checking a set faster than scanning a list?",
+      "options": [
+       "A set holds fewer items",
+       "A set is always sorted",
+       "A set finds an item directly instead of looking at every entry"
+      ],
+      "answer": 2,
+      "explanation": "Sets are built for fast membership tests."
+     },
+     {
+      "prompt": "What does a set do when you add a value it already holds?",
+      "options": [
+       "Nothing: it keeps one copy",
+       "It raises an error",
+       "It stores a second copy"
+      ],
+      "answer": 0,
+      "explanation": "Each value is stored at most once."
+     }
+    ],
+    "challenge": "remove-duplicates",
+    "more": []
+   },
+   {
+    "slug": "decimals",
+    "module": "Numbers",
+    "title": "Decimals and precision",
+    "text": "Computers store most decimal fractions as binary approximations, so tiny errors appear: `0.1 + 0.2` is a hair more than `0.3`. Format a number to the decimals you need when you print it, and do not compare calculated decimals with `==`. Check that their difference is smaller than a tolerance instead.\n\nA temperature converter shows another trap: `c * 9 / 5 + 32` must use decimals. With whole-number division the remainder is thrown away.\n\nIn Go, `a*9/5` with ints throws the remainder away, so use `float64`. Print with `fmt.Printf(\"%.2f\\n\", x)` to show two decimals, and use `math.Abs` for tolerance checks.",
+    "example": "package main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n)\n\nfunc main() {\n\ta, b := 0.1, 0.2\n\tsum := a + b\n\tfmt.Println(sum)\n\tfmt.Printf(\"%.2f\\n\", sum)\n\tfmt.Println(math.Abs(sum-0.3) < 1e-9)\n}\n",
+    "output": "0.30000000000000004\n0.30\ntrue\n",
+    "quiz": [
+     {
+      "prompt": "Why can 0.1 + 0.2 differ slightly from 0.3?",
+      "options": [
+       "Decimals cannot be added",
+       "Computers store most decimals as binary approximations",
+       "It is a bug in the language"
+      ],
+      "answer": 1,
+      "explanation": "Many decimal fractions have no exact binary form."
+     },
+     {
+      "prompt": "How should you compare two calculated decimals?",
+      "options": [
+       "Convert both to text first",
+       "Check that they differ by less than a small tolerance",
+       "Always use =="
+      ],
+      "answer": 1,
+      "explanation": "Rounding errors make exact equality unreliable."
+     }
+    ],
+    "challenge": "celsius-to-fahrenheit",
+    "more": []
+   },
+   {
+    "slug": "divisibility",
+    "module": "Numbers",
+    "title": "Divisibility, GCD and primes",
+    "text": "The remainder operator `%` tells you whether one number divides another: `a % b == 0` means `b` divides `a`. Many puzzles are this idea in disguise, such as leap years: a year is divisible by 4, except centuries, unless it is divisible by 400.\n\nEuclid's algorithm finds the greatest common divisor by replacing the pair `(a, b)` with `(b, a % b)` until `b` is 0. A number is prime when nothing from 2 up to its square root divides it. Any factor above the square root has a partner below it, so testing further would be wasted work.\n\nIn Go, write the loop condition as `d*d <= n` so you never need a square root. Go can swap two values in one line: `a, b = b, a%b`.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc gcd(a, b int) int {\n\tfor b != 0 {\n\t\ta, b = b, a%b\n\t}\n\treturn a\n}\n\nfunc isPrime(n int) bool {\n\tif n < 2 {\n\t\treturn false\n\t}\n\tfor d := 2; d*d <= n; d++ {\n\t\tif n%d == 0 {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}\n\nfunc main() {\n\tfmt.Println(gcd(48, 18), isPrime(29), isPrime(21))\n}\n",
+    "output": "6 true false\n",
+    "quiz": [
+     {
+      "prompt": "Why is it enough to test divisors up to the square root of n?",
+      "options": [
+       "The square root is always a divisor",
+       "Larger divisors are not allowed",
+       "Any factor above the square root has a partner below it"
+      ],
+      "answer": 2,
+      "explanation": "If n = a x b, one of a and b is at most the square root."
+     },
+     {
+      "prompt": "What is a % b when b divides a exactly?",
+      "options": [
+       "b",
+       "1",
+       "0"
+      ],
+      "answer": 2,
+      "explanation": "No remainder is left over."
+     }
+    ],
+    "challenge": "prime-check",
+    "more": [
+     "gcd",
+     "leap-year"
+    ]
+   },
+   {
+    "slug": "while-state",
+    "module": "Numbers",
+    "title": "Loops that depend on changing state",
+    "text": "Use `for` when you know how many repetitions you need. Use a condition loop (`while`) when you stop on a condition, such as \"until the number reaches 1\". Something inside the loop must change the state, or the loop never ends.\n\nA counter records how many steps were taken. The same pattern converts a number to binary: divide by 2 again and again and collect the remainders. Read backwards, they are the binary digits.\n\nGo has no `while` keyword. A `for` with only a condition, `for n%2 == 0 { ... }`, is Go's while loop.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tn, halvings := 40, 0\n\tfor n%2 == 0 {\n\t\tn /= 2\n\t\thalvings++\n\t}\n\tfmt.Println(halvings, n)\n}\n",
+    "output": "3 5\n",
+    "quiz": [
+     {
+      "prompt": "What can make a while loop run forever?",
+      "options": [
+       "Using more than one variable",
+       "A condition that starts out true",
+       "Nothing inside it changes the state, so the condition never becomes false"
+      ],
+      "answer": 2,
+      "explanation": "Each round must move closer to the end."
+     },
+     {
+      "prompt": "When is a while loop a better fit than a for loop?",
+      "options": [
+       "When you do not know in advance how many repetitions you need",
+       "When the loop body is long",
+       "When you want fewer lines of code"
+      ],
+      "answer": 0,
+      "explanation": "You stop when a condition is reached, not after a fixed count."
+     }
+    ],
+    "challenge": "collatz-steps",
+    "more": [
+     "to-binary"
+    ]
+   },
+   {
+    "slug": "nested-loops",
+    "module": "Numbers",
+    "title": "Nested loops and early exits",
+    "text": "A loop inside a loop is a nested loop. To count the primes up to `n`, the outer loop visits every number and the inner loop tests its divisors.\n\n`break` leaves the innermost loop as soon as the answer is known. Without it the program still gives the right answer, but it wastes work. A flag variable such as `prime` carries the inner loop's finding back out to the outer loop.\n\nIn Go, `break` leaves only the innermost `for`. A bool declared in the outer loop body, like `prime := true`, is visible inside the inner loop.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tcount := 0\n\tfor k := 2; k <= 30; k++ {\n\t\tprime := true\n\t\tfor d := 2; d*d <= k; d++ {\n\t\t\tif k%d == 0 {\n\t\t\t\tprime = false\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t\tif prime {\n\t\t\tcount++\n\t\t}\n\t}\n\tfmt.Println(count)\n}\n",
+    "output": "10\n",
+    "quiz": [
+     {
+      "prompt": "What does break do inside the inner loop?",
+      "options": [
+       "It stops the whole program",
+       "It ends both loops",
+       "It leaves the inner loop only"
+      ],
+      "answer": 2,
+      "explanation": "The outer loop carries on with its next value."
+     },
+     {
+      "prompt": "Why leave the inner loop as soon as a divisor is found?",
+      "options": [
+       "The loop would otherwise give a wrong answer",
+       "The answer is already known, so more testing is wasted work",
+       "The compiler requires it"
+      ],
+      "answer": 1,
+      "explanation": "One divisor is enough to show that a number is not prime."
+     }
+    ],
+    "challenge": "count-primes",
+    "more": []
+   },
+   {
+    "slug": "recursion",
+    "module": "Algorithms",
+    "title": "Recursion",
+    "text": "A recursive function solves a problem by calling itself on a smaller version of it. Every recursive function needs a base case: the simplest input, answered directly, which stops the calls. For the factorial, `0! = 1`, and otherwise `n! = n x (n-1)!`. The same shape gives powers: `a^0 = 1` and `a^b = a x a^(b-1)`.\n\nRecursion is not always the best tool. A plain recursive Fibonacci recomputes the same values again and again and becomes hopelessly slow for `n = 50`. A loop that keeps the last two values does the same job instantly.\n\nGo's stacks grow as needed, but very deep recursion still uses a lot of memory, so prefer a loop when the depth could reach many thousands.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc fact(n int) int {\n\tif n <= 1 {\n\t\treturn 1\n\t}\n\treturn n * fact(n-1)\n}\n\nfunc power(a, b int) int {\n\tif b == 0 {\n\t\treturn 1\n\t}\n\treturn a * power(a, b-1)\n}\n\nfunc fib(n int) int {\n\ta, b := 0, 1\n\tfor i := 0; i < n; i++ {\n\t\ta, b = b, a+b\n\t}\n\treturn a\n}\n\nfunc main() {\n\tfmt.Println(fact(5), fib(10), power(2, 10))\n}\n",
+    "output": "120 55 1024\n",
+    "quiz": [
+     {
+      "prompt": "What is a base case?",
+      "options": [
+       "The first call a program makes",
+       "The simplest input, answered directly without another call",
+       "The largest input a function accepts"
+      ],
+      "answer": 1,
+      "explanation": "Without a base case the calls never stop."
+     },
+     {
+      "prompt": "Why is plain recursive Fibonacci slow for n = 50?",
+      "options": [
+       "Recursion is always slow",
+       "It recomputes the same values again and again",
+       "The numbers are too large to store"
+      ],
+      "answer": 1,
+      "explanation": "A loop that remembers the last two values avoids the repeated work."
+     }
+    ],
+    "challenge": "fibonacci",
+    "more": [
+     "factorial",
+     "power"
+    ]
+   },
+   {
+    "slug": "kadane",
+    "module": "Algorithms",
+    "title": "Remembering what matters: running totals",
+    "text": "Some problems look like they need every possible combination, yet can be solved in one pass by remembering a single running value. Take the maximum subarray: the largest sum of neighbouring numbers.\n\nKeep two variables. `cur` is the best sum of a run that ends at the current number, and `best` is the best seen so far. For each number `x`, either extend the run (`cur + x`) or start fresh at `x`, whichever is larger: a negative running total only drags the sum down, so drop it. This is called Kadane's algorithm.\n\nIn Go 1.21 and later, `max` and `min` are built in, so `cur = max(x, cur+x)` works directly.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tnums := []int{2, -1, 2, -1, 3, -9, 2}\n\tcur, best := nums[0], nums[0]\n\tfor _, x := range nums[1:] {\n\t\tcur = max(x, cur+x)\n\t\tbest = max(best, cur)\n\t}\n\tfmt.Println(best)\n}\n",
+    "output": "5\n",
+    "quiz": [
+     {
+      "prompt": "In the loop, what does cur hold?",
+      "options": [
+       "The sum of the whole list so far",
+       "The best sum of a run that ends at the current number",
+       "The largest single number seen"
+      ],
+      "answer": 1,
+      "explanation": "best remembers the winner over all positions."
+     },
+     {
+      "prompt": "Why use max(x, cur + x) instead of always adding x?",
+      "options": [
+       "A negative running total should be dropped and the run restarted at x",
+       "It makes the loop run fewer times",
+       "Adding is not allowed for negative numbers"
+      ],
+      "answer": 0,
+      "explanation": "Starting fresh at x beats carrying a loss forward."
+     }
+    ],
+    "challenge": "max-subarray",
+    "more": []
+   }
+  ]
+ },
+ {
+  "slug": "python-intermediate",
+  "language": "python",
+  "level": "intermediate",
+  "title": "Python Intermediate: Algorithms and Data",
+  "summary": "Strings, sorting, sets, number puzzles, recursion and dynamic programming in Python.",
+  "lessons": [
+   {
+    "slug": "text-processing",
+    "module": "Strings and text",
+    "title": "Splitting, joining and sorting text",
+    "text": "Text is a sequence of characters. Splitting breaks a line into words, and joining glues pieces back together with a separator between them.\n\nSorting the letters of a word gives it a fingerprint: two words are anagrams exactly when their sorted letters are equal.\n\nIn Python, `split()` with no argument splits on whitespace and `'-'.join(parts)` glues the pieces back. `sorted(word)` returns the letters as a sorted list, and `''.join(...)` turns them back into text.",
+    "example": "words = \"the quick brown fox\".split()\nprint(len(words), \"-\".join(words))\nprint(\"\".join(sorted(\"listen\")))\n",
+    "output": "4 the-quick-brown-fox\neilnst\n",
+    "quiz": [
+     {
+      "prompt": "What does splitting the line \"a b c\" on spaces give?",
+      "options": [
+       "One piece: the whole line",
+       "Three pieces: a, b and c",
+       "Three numbers"
+      ],
+      "answer": 1,
+      "explanation": "Each space marks where one piece ends and the next begins."
+     },
+     {
+      "prompt": "Why does sorting letters help to detect anagrams?",
+      "options": [
+       "Anagrams have the same letters, so their sorted forms are equal",
+       "Sorted words are always shorter",
+       "Sorting removes repeated letters"
+      ],
+      "answer": 0,
+      "explanation": "Rearranging letters does not change which letters there are."
+     }
+    ],
+    "challenge": "anagram",
+    "more": [
+     "count-words"
+    ]
+   },
+   {
+    "slug": "grouping-runs",
+    "module": "Strings and text",
+    "title": "Counting runs of repeated characters",
+    "text": "A run is a stretch of the same character, like the three a's in `aaabcc`. To compress a string, walk through it while counting the length of the current run. When the next character is different, or the text ends, write down the character and its count and start counting again.\n\nThe trick is the end of the text: the last run has no different character after it, so handle that case in the same place.\n\nIn Python, build the result as a string with `+=` and convert the count with `str(count)`. The standard library also has `itertools.groupby`, which finds runs for you.",
+    "example": "s = \"aaabcc\"\nout = \"\"\ncount = 1\nfor i in range(1, len(s) + 1):\n    if i < len(s) and s[i] == s[i - 1]:\n        count += 1\n        continue\n    out += s[i - 1] + str(count)\n    count = 1\nprint(out)\n",
+    "output": "a3b1c2\n",
+    "quiz": [
+     {
+      "prompt": "When do you write down a letter and its count?",
+      "options": [
+       "When the next letter is different or the text ends",
+       "Only once, at the end of the text",
+       "After every single letter"
+      ],
+      "answer": 0,
+      "explanation": "A run is finished exactly when the next character differs, or there is no next character."
+     },
+     {
+      "prompt": "What is \"zz\" compressed this way?",
+      "options": [
+       "z2",
+       "2z",
+       "zz"
+      ],
+      "answer": 0,
+      "explanation": "The character comes first and then the length of its run."
+     }
+    ],
+    "challenge": "run-length-encoding",
+    "more": []
+   },
+   {
+    "slug": "sorting",
+    "module": "Collections",
+    "title": "Sorting",
+    "text": "Sorting rearranges a list from smallest to largest. There is one trap: text sorts letter by letter, so `\"10\"` comes before `\"9\"` because the character `1` comes before `9`. Convert text to numbers before you sort numbers.\n\nSorting also simplifies puzzles with a few values. If you sort the three sides of a triangle, the longest side is always last, so one comparison tells you whether a triangle can exist.\n\nIn Python, `sorted(items)` returns a new sorted list, and `items.sort()` sorts in place. Use `int(text)` to turn text into a number.",
+    "example": "print(\" \".join(sorted([\"10\", \"9\", \"2\", \"33\"])))\nprint(sorted([10, 9, 2, 33]))\n",
+    "output": "10 2 33 9\n[2, 9, 10, 33]\n",
+    "quiz": [
+     {
+      "prompt": "In text order, which of \"10\" and \"9\" comes first?",
+      "options": [
+       "Neither, they are equal",
+       "\"10\", because \"1\" comes before \"9\"",
+       "\"9\", because nine is smaller than ten"
+      ],
+      "answer": 1,
+      "explanation": "Text is compared one character at a time, from the left."
+     },
+     {
+      "prompt": "How do you sort numbers that arrived as text?",
+      "options": [
+       "They cannot be sorted",
+       "Sort first, then convert",
+       "Convert them to numbers first, then sort"
+      ],
+      "answer": 2,
+      "explanation": "Once they are numbers, the order is numeric."
+     }
+    ],
+    "challenge": "sort-numbers",
+    "more": [
+     "triangle-type"
+    ]
+   },
+   {
+    "slug": "running-best",
+    "module": "Collections",
+    "title": "Finding the best so far",
+    "text": "You do not need to sort a list to find its largest value. Walk through it once and remember the best so far, replacing it whenever you meet something better.\n\nThe second largest value works the same way with two variables. When a number beats the largest, the old largest becomes the second. When it lies between the two, it replaces the second. Start from the first number of the list rather than 0, because every number might be negative.\n\nIn Python, `float('-inf')` is smaller than every number, so it makes a safe starting value for `second`. `nums[1:]` is the list without its first item.",
+    "example": "nums = [4, 9, 7, 9, 2]\nfirst = nums[0]\nsecond = float(\"-inf\")\nfor n in nums[1:]:\n    if n > first:\n        first, second = n, first\n    elif n < first and n > second:\n        second = n\nprint(first, second)\n",
+    "output": "9 7\n",
+    "quiz": [
+     {
+      "prompt": "Why start from the first number instead of 0 when looking for the largest?",
+      "options": [
+       "Every number in the list might be negative",
+       "It makes the loop faster",
+       "Zero is not a valid number"
+      ],
+      "answer": 0,
+      "explanation": "A start of 0 would beat a list of negative numbers."
+     },
+     {
+      "prompt": "In the example, why is the second 9 not counted as the second largest?",
+      "options": [
+       "Loops skip repeated numbers",
+       "Because it comes late in the list",
+       "It equals the largest, and the answer must be a different value"
+      ],
+      "answer": 2,
+      "explanation": "The checks use n < first, so a copy of the maximum is ignored."
+     }
+    ],
+    "challenge": "second-largest",
+    "more": [
+     "min-and-max"
+    ]
+   },
+   {
+    "slug": "sets",
+    "module": "Collections",
+    "title": "Sets and removing duplicates",
+    "text": "A set stores each value at most once and can answer \"have I seen this?\" almost instantly. A list has to be searched item by item.\n\nTo remove duplicates while keeping the original order, walk through the items and keep each one only the first time you see it, recording what you have seen in a set.\n\nPython has a built-in `set()`. Use `x in seen` to test and `seen.add(x)` to record. `len(seen)` is the number of different items.",
+    "example": "seen = set()\nout = []\nfor w in \"a b a c b\".split():\n    if w not in seen:\n        seen.add(w)\n        out.append(w)\nprint(\" \".join(out), len(seen))\n",
+    "output": "a b c 3\n",
+    "quiz": [
+     {
+      "prompt": "Why is checking a set faster than scanning a list?",
+      "options": [
+       "A set holds fewer items",
+       "A set is always sorted",
+       "A set finds an item directly instead of looking at every entry"
+      ],
+      "answer": 2,
+      "explanation": "Sets are built for fast membership tests."
+     },
+     {
+      "prompt": "What does a set do when you add a value it already holds?",
+      "options": [
+       "Nothing: it keeps one copy",
+       "It raises an error",
+       "It stores a second copy"
+      ],
+      "answer": 0,
+      "explanation": "Each value is stored at most once."
+     }
+    ],
+    "challenge": "remove-duplicates",
+    "more": []
+   },
+   {
+    "slug": "decimals",
+    "module": "Numbers",
+    "title": "Decimals and precision",
+    "text": "Computers store most decimal fractions as binary approximations, so tiny errors appear: `0.1 + 0.2` is a hair more than `0.3`. Format a number to the decimals you need when you print it, and do not compare calculated decimals with `==`. Check that their difference is smaller than a tolerance instead.\n\nA temperature converter shows another trap: `c * 9 / 5 + 32` must use decimals. With whole-number division the remainder is thrown away.\n\nIn Python, `/` always gives a decimal and `//` divides whole numbers. Format with an f-string such as `f'{x:.2f}'`, and use `abs` for tolerance checks.",
+    "example": "total = 0.1 + 0.2\nprint(total)\nprint(f\"{total:.2f}\")\nprint(abs(total - 0.3) < 1e-9)\n",
+    "output": "0.30000000000000004\n0.30\nTrue\n",
+    "quiz": [
+     {
+      "prompt": "Why can 0.1 + 0.2 differ slightly from 0.3?",
+      "options": [
+       "Decimals cannot be added",
+       "Computers store most decimals as binary approximations",
+       "It is a bug in the language"
+      ],
+      "answer": 1,
+      "explanation": "Many decimal fractions have no exact binary form."
+     },
+     {
+      "prompt": "How should you compare two calculated decimals?",
+      "options": [
+       "Convert both to text first",
+       "Check that they differ by less than a small tolerance",
+       "Always use =="
+      ],
+      "answer": 1,
+      "explanation": "Rounding errors make exact equality unreliable."
+     }
+    ],
+    "challenge": "celsius-to-fahrenheit",
+    "more": []
+   },
+   {
+    "slug": "divisibility",
+    "module": "Numbers",
+    "title": "Divisibility, GCD and primes",
+    "text": "The remainder operator `%` tells you whether one number divides another: `a % b == 0` means `b` divides `a`. Many puzzles are this idea in disguise, such as leap years: a year is divisible by 4, except centuries, unless it is divisible by 400.\n\nEuclid's algorithm finds the greatest common divisor by replacing the pair `(a, b)` with `(b, a % b)` until `b` is 0. A number is prime when nothing from 2 up to its square root divides it. Any factor above the square root has a partner below it, so testing further would be wasted work.\n\nIn Python, `d * d <= n` avoids a square root as well. Python swaps two values in one line: `a, b = b, a % b`.",
+    "example": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n\n\nprint(gcd(48, 18), is_prime(29), is_prime(21))\n",
+    "output": "6 True False\n",
+    "quiz": [
+     {
+      "prompt": "Why is it enough to test divisors up to the square root of n?",
+      "options": [
+       "The square root is always a divisor",
+       "Larger divisors are not allowed",
+       "Any factor above the square root has a partner below it"
+      ],
+      "answer": 2,
+      "explanation": "If n = a x b, one of a and b is at most the square root."
+     },
+     {
+      "prompt": "What is a % b when b divides a exactly?",
+      "options": [
+       "b",
+       "1",
+       "0"
+      ],
+      "answer": 2,
+      "explanation": "No remainder is left over."
+     }
+    ],
+    "challenge": "prime-check",
+    "more": [
+     "gcd",
+     "leap-year"
+    ]
+   },
+   {
+    "slug": "while-state",
+    "module": "Numbers",
+    "title": "Loops that depend on changing state",
+    "text": "Use `for` when you know how many repetitions you need. Use a condition loop (`while`) when you stop on a condition, such as \"until the number reaches 1\". Something inside the loop must change the state, or the loop never ends.\n\nA counter records how many steps were taken. The same pattern converts a number to binary: divide by 2 again and again and collect the remainders. Read backwards, they are the binary digits.\n\nIn Python, `while n % 2 == 0:` repeats its indented block as long as the condition is true. `//` divides whole numbers.",
+    "example": "n, halvings = 40, 0\nwhile n % 2 == 0:\n    n //= 2\n    halvings += 1\nprint(halvings, n)\n",
+    "output": "3 5\n",
+    "quiz": [
+     {
+      "prompt": "What can make a while loop run forever?",
+      "options": [
+       "Using more than one variable",
+       "A condition that starts out true",
+       "Nothing inside it changes the state, so the condition never becomes false"
+      ],
+      "answer": 2,
+      "explanation": "Each round must move closer to the end."
+     },
+     {
+      "prompt": "When is a while loop a better fit than a for loop?",
+      "options": [
+       "When you do not know in advance how many repetitions you need",
+       "When the loop body is long",
+       "When you want fewer lines of code"
+      ],
+      "answer": 0,
+      "explanation": "You stop when a condition is reached, not after a fixed count."
+     }
+    ],
+    "challenge": "collatz-steps",
+    "more": [
+     "to-binary"
+    ]
+   },
+   {
+    "slug": "nested-loops",
+    "module": "Numbers",
+    "title": "Nested loops and early exits",
+    "text": "A loop inside a loop is a nested loop. To count the primes up to `n`, the outer loop visits every number and the inner loop tests its divisors.\n\n`break` leaves the innermost loop as soon as the answer is known. Without it the program still gives the right answer, but it wastes work. A flag variable such as `prime` carries the inner loop's finding back out to the outer loop.\n\nIn Python, `break` leaves only the innermost loop. Reset the flag at the top of every outer round.",
+    "example": "count = 0\nfor k in range(2, 31):\n    prime = True\n    d = 2\n    while d * d <= k:\n        if k % d == 0:\n            prime = False\n            break\n        d += 1\n    if prime:\n        count += 1\nprint(count)\n",
+    "output": "10\n",
+    "quiz": [
+     {
+      "prompt": "What does break do inside the inner loop?",
+      "options": [
+       "It stops the whole program",
+       "It ends both loops",
+       "It leaves the inner loop only"
+      ],
+      "answer": 2,
+      "explanation": "The outer loop carries on with its next value."
+     },
+     {
+      "prompt": "Why leave the inner loop as soon as a divisor is found?",
+      "options": [
+       "The loop would otherwise give a wrong answer",
+       "The answer is already known, so more testing is wasted work",
+       "The compiler requires it"
+      ],
+      "answer": 1,
+      "explanation": "One divisor is enough to show that a number is not prime."
+     }
+    ],
+    "challenge": "count-primes",
+    "more": []
+   },
+   {
+    "slug": "recursion",
+    "module": "Algorithms",
+    "title": "Recursion",
+    "text": "A recursive function solves a problem by calling itself on a smaller version of it. Every recursive function needs a base case: the simplest input, answered directly, which stops the calls. For the factorial, `0! = 1`, and otherwise `n! = n x (n-1)!`. The same shape gives powers: `a^0 = 1` and `a^b = a x a^(b-1)`.\n\nRecursion is not always the best tool. A plain recursive Fibonacci recomputes the same values again and again and becomes hopelessly slow for `n = 50`. A loop that keeps the last two values does the same job instantly.\n\nPython allows only about 1000 nested calls by default, so a loop is safer for big inputs.",
+    "example": "def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\n\n\ndef power(a, b):\n    if b == 0:\n        return 1\n    return a * power(a, b - 1)\n\n\ndef fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n\n\nprint(fact(5), fib(10), power(2, 10))\n",
+    "output": "120 55 1024\n",
+    "quiz": [
+     {
+      "prompt": "What is a base case?",
+      "options": [
+       "The first call a program makes",
+       "The simplest input, answered directly without another call",
+       "The largest input a function accepts"
+      ],
+      "answer": 1,
+      "explanation": "Without a base case the calls never stop."
+     },
+     {
+      "prompt": "Why is plain recursive Fibonacci slow for n = 50?",
+      "options": [
+       "Recursion is always slow",
+       "It recomputes the same values again and again",
+       "The numbers are too large to store"
+      ],
+      "answer": 1,
+      "explanation": "A loop that remembers the last two values avoids the repeated work."
+     }
+    ],
+    "challenge": "fibonacci",
+    "more": [
+     "factorial",
+     "power"
+    ]
+   },
+   {
+    "slug": "kadane",
+    "module": "Algorithms",
+    "title": "Remembering what matters: running totals",
+    "text": "Some problems look like they need every possible combination, yet can be solved in one pass by remembering a single running value. Take the maximum subarray: the largest sum of neighbouring numbers.\n\nKeep two variables. `cur` is the best sum of a run that ends at the current number, and `best` is the best seen so far. For each number `x`, either extend the run (`cur + x`) or start fresh at `x`, whichever is larger: a negative running total only drags the sum down, so drop it. This is called Kadane's algorithm.\n\nIn Python, `max(x, cur + x)` picks the larger value, and `nums[1:]` skips the first number, which already started the run.",
+    "example": "nums = [2, -1, 2, -1, 3, -9, 2]\ncur = best = nums[0]\nfor x in nums[1:]:\n    cur = max(x, cur + x)\n    best = max(best, cur)\nprint(best)\n",
+    "output": "5\n",
+    "quiz": [
+     {
+      "prompt": "In the loop, what does cur hold?",
+      "options": [
+       "The sum of the whole list so far",
+       "The best sum of a run that ends at the current number",
+       "The largest single number seen"
+      ],
+      "answer": 1,
+      "explanation": "best remembers the winner over all positions."
+     },
+     {
+      "prompt": "Why use max(x, cur + x) instead of always adding x?",
+      "options": [
+       "A negative running total should be dropped and the run restarted at x",
+       "It makes the loop run fewer times",
+       "Adding is not allowed for negative numbers"
+      ],
+      "answer": 0,
+      "explanation": "Starting fresh at x beats carrying a loss forward."
+     }
+    ],
+    "challenge": "max-subarray",
+    "more": []
+   }
+  ]
+ },
+ {
+  "slug": "javascript-intermediate",
+  "language": "javascript",
+  "level": "intermediate",
+  "title": "JavaScript Intermediate: Algorithms and Data",
+  "summary": "Strings, sorting, sets, number puzzles, recursion and dynamic programming in JavaScript.",
+  "lessons": [
+   {
+    "slug": "text-processing",
+    "module": "Strings and text",
+    "title": "Splitting, joining and sorting text",
+    "text": "Text is a sequence of characters. Splitting breaks a line into words, and joining glues pieces back together with a separator between them.\n\nSorting the letters of a word gives it a fingerprint: two words are anagrams exactly when their sorted letters are equal.\n\nIn JavaScript, `split(' ')` breaks a string into an array and `join('-')` glues it back. Spread a string with `[...word]` to get its letters, then call `sort()` on them.",
+    "example": "const words = \"the quick brown fox\".split(\" \");\nconsole.log(words.length, words.join(\"-\"));\nconsole.log([...\"listen\"].sort().join(\"\"));\n",
+    "output": "4 the-quick-brown-fox\neilnst\n",
+    "quiz": [
+     {
+      "prompt": "What does splitting the line \"a b c\" on spaces give?",
+      "options": [
+       "One piece: the whole line",
+       "Three pieces: a, b and c",
+       "Three numbers"
+      ],
+      "answer": 1,
+      "explanation": "Each space marks where one piece ends and the next begins."
+     },
+     {
+      "prompt": "Why does sorting letters help to detect anagrams?",
+      "options": [
+       "Anagrams have the same letters, so their sorted forms are equal",
+       "Sorted words are always shorter",
+       "Sorting removes repeated letters"
+      ],
+      "answer": 0,
+      "explanation": "Rearranging letters does not change which letters there are."
+     }
+    ],
+    "challenge": "anagram",
+    "more": [
+     "count-words"
+    ]
+   },
+   {
+    "slug": "grouping-runs",
+    "module": "Strings and text",
+    "title": "Counting runs of repeated characters",
+    "text": "A run is a stretch of the same character, like the three a's in `aaabcc`. To compress a string, walk through it while counting the length of the current run. When the next character is different, or the text ends, write down the character and its count and start counting again.\n\nThe trick is the end of the text: the last run has no different character after it, so handle that case in the same place.\n\nIn JavaScript, `s[i]` is a one-character string, and adding a number to a string joins them as text.",
+    "example": "const s = \"aaabcc\";\nlet out = \"\";\nlet count = 1;\nfor (let i = 1; i <= s.length; i++) {\n  if (i < s.length && s[i] === s[i - 1]) {\n    count++;\n    continue;\n  }\n  out += s[i - 1] + count;\n  count = 1;\n}\nconsole.log(out);\n",
+    "output": "a3b1c2\n",
+    "quiz": [
+     {
+      "prompt": "When do you write down a letter and its count?",
+      "options": [
+       "When the next letter is different or the text ends",
+       "Only once, at the end of the text",
+       "After every single letter"
+      ],
+      "answer": 0,
+      "explanation": "A run is finished exactly when the next character differs, or there is no next character."
+     },
+     {
+      "prompt": "What is \"zz\" compressed this way?",
+      "options": [
+       "z2",
+       "2z",
+       "zz"
+      ],
+      "answer": 0,
+      "explanation": "The character comes first and then the length of its run."
+     }
+    ],
+    "challenge": "run-length-encoding",
+    "more": []
+   },
+   {
+    "slug": "sorting",
+    "module": "Collections",
+    "title": "Sorting",
+    "text": "Sorting rearranges a list from smallest to largest. There is one trap: text sorts letter by letter, so `\"10\"` comes before `\"9\"` because the character `1` comes before `9`. Convert text to numbers before you sort numbers.\n\nSorting also simplifies puzzles with a few values. If you sort the three sides of a triangle, the longest side is always last, so one comparison tells you whether a triangle can exist.\n\nIn JavaScript, `sort()` with no arguments compares items as text, even for numbers! Pass a comparison function such as `(a, b) => a - b` to sort numerically.",
+    "example": "console.log([\"10\", \"9\", \"2\", \"33\"].sort().join(\" \"));\nconsole.log([10, 9, 2, 33].sort((a, b) => a - b).join(\" \"));\n",
+    "output": "10 2 33 9\n2 9 10 33\n",
+    "quiz": [
+     {
+      "prompt": "In text order, which of \"10\" and \"9\" comes first?",
+      "options": [
+       "Neither, they are equal",
+       "\"10\", because \"1\" comes before \"9\"",
+       "\"9\", because nine is smaller than ten"
+      ],
+      "answer": 1,
+      "explanation": "Text is compared one character at a time, from the left."
+     },
+     {
+      "prompt": "How do you sort numbers that arrived as text?",
+      "options": [
+       "They cannot be sorted",
+       "Sort first, then convert",
+       "Convert them to numbers first, then sort"
+      ],
+      "answer": 2,
+      "explanation": "Once they are numbers, the order is numeric."
+     }
+    ],
+    "challenge": "sort-numbers",
+    "more": [
+     "triangle-type"
+    ]
+   },
+   {
+    "slug": "running-best",
+    "module": "Collections",
+    "title": "Finding the best so far",
+    "text": "You do not need to sort a list to find its largest value. Walk through it once and remember the best so far, replacing it whenever you meet something better.\n\nThe second largest value works the same way with two variables. When a number beats the largest, the old largest becomes the second. When it lies between the two, it replaces the second. Start from the first number of the list rather than 0, because every number might be negative.\n\nIn JavaScript, `-Infinity` is smaller than every number, so it makes a safe starting value for `second`. `nums.slice(1)` is the array without its first item.",
+    "example": "const nums = [4, 9, 7, 9, 2];\nlet first = nums[0];\nlet second = -Infinity;\nfor (const n of nums.slice(1)) {\n  if (n > first) {\n    second = first;\n    first = n;\n  } else if (n < first && n > second) {\n    second = n;\n  }\n}\nconsole.log(first, second);\n",
+    "output": "9 7\n",
+    "quiz": [
+     {
+      "prompt": "Why start from the first number instead of 0 when looking for the largest?",
+      "options": [
+       "Every number in the list might be negative",
+       "It makes the loop faster",
+       "Zero is not a valid number"
+      ],
+      "answer": 0,
+      "explanation": "A start of 0 would beat a list of negative numbers."
+     },
+     {
+      "prompt": "In the example, why is the second 9 not counted as the second largest?",
+      "options": [
+       "Loops skip repeated numbers",
+       "Because it comes late in the list",
+       "It equals the largest, and the answer must be a different value"
+      ],
+      "answer": 2,
+      "explanation": "The checks use n < first, so a copy of the maximum is ignored."
+     }
+    ],
+    "challenge": "second-largest",
+    "more": [
+     "min-and-max"
+    ]
+   },
+   {
+    "slug": "sets",
+    "module": "Collections",
+    "title": "Sets and removing duplicates",
+    "text": "A set stores each value at most once and can answer \"have I seen this?\" almost instantly. A list has to be searched item by item.\n\nTo remove duplicates while keeping the original order, walk through the items and keep each one only the first time you see it, recording what you have seen in a set.\n\nJavaScript has `new Set()` with `has` and `add`, and `seen.size` is the number of different items.",
+    "example": "const seen = new Set();\nconst out = [];\nfor (const w of \"a b a c b\".split(\" \")) {\n  if (!seen.has(w)) {\n    seen.add(w);\n    out.push(w);\n  }\n}\nconsole.log(out.join(\" \"), seen.size);\n",
+    "output": "a b c 3\n",
+    "quiz": [
+     {
+      "prompt": "Why is checking a set faster than scanning a list?",
+      "options": [
+       "A set holds fewer items",
+       "A set is always sorted",
+       "A set finds an item directly instead of looking at every entry"
+      ],
+      "answer": 2,
+      "explanation": "Sets are built for fast membership tests."
+     },
+     {
+      "prompt": "What does a set do when you add a value it already holds?",
+      "options": [
+       "Nothing: it keeps one copy",
+       "It raises an error",
+       "It stores a second copy"
+      ],
+      "answer": 0,
+      "explanation": "Each value is stored at most once."
+     }
+    ],
+    "challenge": "remove-duplicates",
+    "more": []
+   },
+   {
+    "slug": "decimals",
+    "module": "Numbers",
+    "title": "Decimals and precision",
+    "text": "Computers store most decimal fractions as binary approximations, so tiny errors appear: `0.1 + 0.2` is a hair more than `0.3`. Format a number to the decimals you need when you print it, and do not compare calculated decimals with `==`. Check that their difference is smaller than a tolerance instead.\n\nA temperature converter shows another trap: `c * 9 / 5 + 32` must use decimals. With whole-number division the remainder is thrown away.\n\nIn JavaScript every number is a 64-bit decimal, and `x.toFixed(2)` rounds to two decimals and returns text. Use `Math.abs` for tolerance checks.",
+    "example": "const total = 0.1 + 0.2;\nconsole.log(total);\nconsole.log(total.toFixed(2));\nconsole.log(Math.abs(total - 0.3) < 1e-9);\n",
+    "output": "0.30000000000000004\n0.30\ntrue\n",
+    "quiz": [
+     {
+      "prompt": "Why can 0.1 + 0.2 differ slightly from 0.3?",
+      "options": [
+       "Decimals cannot be added",
+       "Computers store most decimals as binary approximations",
+       "It is a bug in the language"
+      ],
+      "answer": 1,
+      "explanation": "Many decimal fractions have no exact binary form."
+     },
+     {
+      "prompt": "How should you compare two calculated decimals?",
+      "options": [
+       "Convert both to text first",
+       "Check that they differ by less than a small tolerance",
+       "Always use =="
+      ],
+      "answer": 1,
+      "explanation": "Rounding errors make exact equality unreliable."
+     }
+    ],
+    "challenge": "celsius-to-fahrenheit",
+    "more": []
+   },
+   {
+    "slug": "divisibility",
+    "module": "Numbers",
+    "title": "Divisibility, GCD and primes",
+    "text": "The remainder operator `%` tells you whether one number divides another: `a % b == 0` means `b` divides `a`. Many puzzles are this idea in disguise, such as leap years: a year is divisible by 4, except centuries, unless it is divisible by 400.\n\nEuclid's algorithm finds the greatest common divisor by replacing the pair `(a, b)` with `(b, a % b)` until `b` is 0. A number is prime when nothing from 2 up to its square root divides it. Any factor above the square root has a partner below it, so testing further would be wasted work.\n\nIn JavaScript, `d * d <= n` avoids a square root. Use a temporary variable to swap values safely while you learn.",
+    "example": "function gcd(a, b) {\n  while (b !== 0) {\n    const t = b;\n    b = a % b;\n    a = t;\n  }\n  return a;\n}\n\nfunction isPrime(n) {\n  if (n < 2) return false;\n  for (let d = 2; d * d <= n; d++) {\n    if (n % d === 0) return false;\n  }\n  return true;\n}\n\nconsole.log(gcd(48, 18), isPrime(29), isPrime(21));\n",
+    "output": "6 true false\n",
+    "quiz": [
+     {
+      "prompt": "Why is it enough to test divisors up to the square root of n?",
+      "options": [
+       "The square root is always a divisor",
+       "Larger divisors are not allowed",
+       "Any factor above the square root has a partner below it"
+      ],
+      "answer": 2,
+      "explanation": "If n = a x b, one of a and b is at most the square root."
+     },
+     {
+      "prompt": "What is a % b when b divides a exactly?",
+      "options": [
+       "b",
+       "1",
+       "0"
+      ],
+      "answer": 2,
+      "explanation": "No remainder is left over."
+     }
+    ],
+    "challenge": "prime-check",
+    "more": [
+     "gcd",
+     "leap-year"
+    ]
+   },
+   {
+    "slug": "while-state",
+    "module": "Numbers",
+    "title": "Loops that depend on changing state",
+    "text": "Use `for` when you know how many repetitions you need. Use a condition loop (`while`) when you stop on a condition, such as \"until the number reaches 1\". Something inside the loop must change the state, or the loop never ends.\n\nA counter records how many steps were taken. The same pattern converts a number to binary: divide by 2 again and again and collect the remainders. Read backwards, they are the binary digits.\n\nIn JavaScript, `while (n % 2 === 0) { ... }` repeats the block as long as the condition is true.",
+    "example": "let n = 40;\nlet halvings = 0;\nwhile (n % 2 === 0) {\n  n /= 2;\n  halvings++;\n}\nconsole.log(halvings, n);\n",
+    "output": "3 5\n",
+    "quiz": [
+     {
+      "prompt": "What can make a while loop run forever?",
+      "options": [
+       "Using more than one variable",
+       "A condition that starts out true",
+       "Nothing inside it changes the state, so the condition never becomes false"
+      ],
+      "answer": 2,
+      "explanation": "Each round must move closer to the end."
+     },
+     {
+      "prompt": "When is a while loop a better fit than a for loop?",
+      "options": [
+       "When you do not know in advance how many repetitions you need",
+       "When the loop body is long",
+       "When you want fewer lines of code"
+      ],
+      "answer": 0,
+      "explanation": "You stop when a condition is reached, not after a fixed count."
+     }
+    ],
+    "challenge": "collatz-steps",
+    "more": [
+     "to-binary"
+    ]
+   },
+   {
+    "slug": "nested-loops",
+    "module": "Numbers",
+    "title": "Nested loops and early exits",
+    "text": "A loop inside a loop is a nested loop. To count the primes up to `n`, the outer loop visits every number and the inner loop tests its divisors.\n\n`break` leaves the innermost loop as soon as the answer is known. Without it the program still gives the right answer, but it wastes work. A flag variable such as `prime` carries the inner loop's finding back out to the outer loop.\n\nIn JavaScript, `break` leaves only the innermost loop. Declare the flag with `let` inside the outer loop so it restarts each round.",
+    "example": "let count = 0;\nfor (let k = 2; k <= 30; k++) {\n  let prime = true;\n  for (let d = 2; d * d <= k; d++) {\n    if (k % d === 0) {\n      prime = false;\n      break;\n    }\n  }\n  if (prime) count++;\n}\nconsole.log(count);\n",
+    "output": "10\n",
+    "quiz": [
+     {
+      "prompt": "What does break do inside the inner loop?",
+      "options": [
+       "It stops the whole program",
+       "It ends both loops",
+       "It leaves the inner loop only"
+      ],
+      "answer": 2,
+      "explanation": "The outer loop carries on with its next value."
+     },
+     {
+      "prompt": "Why leave the inner loop as soon as a divisor is found?",
+      "options": [
+       "The loop would otherwise give a wrong answer",
+       "The answer is already known, so more testing is wasted work",
+       "The compiler requires it"
+      ],
+      "answer": 1,
+      "explanation": "One divisor is enough to show that a number is not prime."
+     }
+    ],
+    "challenge": "count-primes",
+    "more": []
+   },
+   {
+    "slug": "recursion",
+    "module": "Algorithms",
+    "title": "Recursion",
+    "text": "A recursive function solves a problem by calling itself on a smaller version of it. Every recursive function needs a base case: the simplest input, answered directly, which stops the calls. For the factorial, `0! = 1`, and otherwise `n! = n x (n-1)!`. The same shape gives powers: `a^0 = 1` and `a^b = a x a^(b-1)`.\n\nRecursion is not always the best tool. A plain recursive Fibonacci recomputes the same values again and again and becomes hopelessly slow for `n = 50`. A loop that keeps the last two values does the same job instantly.\n\nJavaScript engines limit the call stack too, and a recursion thousands of calls deep can crash with a RangeError. Loops are safer for big inputs.",
+    "example": "function fact(n) {\n  if (n <= 1) return 1;\n  return n * fact(n - 1);\n}\n\nfunction power(a, b) {\n  if (b === 0) return 1;\n  return a * power(a, b - 1);\n}\n\nfunction fib(n) {\n  let a = 0, b = 1;\n  for (let i = 0; i < n; i++) {\n    [a, b] = [b, a + b];\n  }\n  return a;\n}\n\nconsole.log(fact(5), fib(10), power(2, 10));\n",
+    "output": "120 55 1024\n",
+    "quiz": [
+     {
+      "prompt": "What is a base case?",
+      "options": [
+       "The first call a program makes",
+       "The simplest input, answered directly without another call",
+       "The largest input a function accepts"
+      ],
+      "answer": 1,
+      "explanation": "Without a base case the calls never stop."
+     },
+     {
+      "prompt": "Why is plain recursive Fibonacci slow for n = 50?",
+      "options": [
+       "Recursion is always slow",
+       "It recomputes the same values again and again",
+       "The numbers are too large to store"
+      ],
+      "answer": 1,
+      "explanation": "A loop that remembers the last two values avoids the repeated work."
+     }
+    ],
+    "challenge": "fibonacci",
+    "more": [
+     "factorial",
+     "power"
+    ]
+   },
+   {
+    "slug": "kadane",
+    "module": "Algorithms",
+    "title": "Remembering what matters: running totals",
+    "text": "Some problems look like they need every possible combination, yet can be solved in one pass by remembering a single running value. Take the maximum subarray: the largest sum of neighbouring numbers.\n\nKeep two variables. `cur` is the best sum of a run that ends at the current number, and `best` is the best seen so far. For each number `x`, either extend the run (`cur + x`) or start fresh at `x`, whichever is larger: a negative running total only drags the sum down, so drop it. This is called Kadane's algorithm.\n\nIn JavaScript, `Math.max(x, cur + x)` picks the larger value, and `for (const x of nums.slice(1))` visits every number after the first.",
+    "example": "const nums = [2, -1, 2, -1, 3, -9, 2];\nlet cur = nums[0];\nlet best = nums[0];\nfor (const x of nums.slice(1)) {\n  cur = Math.max(x, cur + x);\n  best = Math.max(best, cur);\n}\nconsole.log(best);\n",
+    "output": "5\n",
+    "quiz": [
+     {
+      "prompt": "In the loop, what does cur hold?",
+      "options": [
+       "The sum of the whole list so far",
+       "The best sum of a run that ends at the current number",
+       "The largest single number seen"
+      ],
+      "answer": 1,
+      "explanation": "best remembers the winner over all positions."
+     },
+     {
+      "prompt": "Why use max(x, cur + x) instead of always adding x?",
+      "options": [
+       "A negative running total should be dropped and the run restarted at x",
+       "It makes the loop run fewer times",
+       "Adding is not allowed for negative numbers"
+      ],
+      "answer": 0,
+      "explanation": "Starting fresh at x beats carrying a loss forward."
+     }
+    ],
+    "challenge": "max-subarray",
+    "more": []
+   }
+  ]
+ },
+ {
+  "slug": "typescript-intermediate",
+  "language": "typescript",
+  "level": "intermediate",
+  "title": "TypeScript Intermediate: Algorithms and Data",
+  "summary": "Strings, sorting, sets, number puzzles, recursion and dynamic programming, fully typed.",
+  "lessons": [
+   {
+    "slug": "text-processing",
+    "module": "Strings and text",
+    "title": "Splitting, joining and sorting text",
+    "text": "Text is a sequence of characters. Splitting breaks a line into words, and joining glues pieces back together with a separator between them.\n\nSorting the letters of a word gives it a fingerprint: two words are anagrams exactly when their sorted letters are equal.\n\nIn TypeScript, `split(' ')` gives a `string[]` and the compiler checks everything you do with it. Spread a string with `[...word]` to get its letters, then call `sort()` and `join('')`.",
+    "example": "const words = \"the quick brown fox\".split(\" \");\nconsole.log(words.length, words.join(\"-\"));\nconsole.log([...\"listen\"].sort().join(\"\"));\n",
+    "output": "4 the-quick-brown-fox\neilnst\n",
+    "quiz": [
+     {
+      "prompt": "What does splitting the line \"a b c\" on spaces give?",
+      "options": [
+       "One piece: the whole line",
+       "Three pieces: a, b and c",
+       "Three numbers"
+      ],
+      "answer": 1,
+      "explanation": "Each space marks where one piece ends and the next begins."
+     },
+     {
+      "prompt": "Why does sorting letters help to detect anagrams?",
+      "options": [
+       "Anagrams have the same letters, so their sorted forms are equal",
+       "Sorted words are always shorter",
+       "Sorting removes repeated letters"
+      ],
+      "answer": 0,
+      "explanation": "Rearranging letters does not change which letters there are."
+     }
+    ],
+    "challenge": "anagram",
+    "more": [
+     "count-words"
+    ]
+   },
+   {
+    "slug": "grouping-runs",
+    "module": "Strings and text",
+    "title": "Counting runs of repeated characters",
+    "text": "A run is a stretch of the same character, like the three a's in `aaabcc`. To compress a string, walk through it while counting the length of the current run. When the next character is different, or the text ends, write down the character and its count and start counting again.\n\nThe trick is the end of the text: the last run has no different character after it, so handle that case in the same place.\n\nIn TypeScript, `s[i - 1] + count` joins a string and a number into a string, and the compiler infers the type of `out` from its starting value.",
+    "example": "const s = \"aaabcc\";\nlet out = \"\";\nlet count = 1;\nfor (let i = 1; i <= s.length; i++) {\n  if (i < s.length && s[i] === s[i - 1]) {\n    count++;\n    continue;\n  }\n  out += s[i - 1] + count;\n  count = 1;\n}\nconsole.log(out);\n",
+    "output": "a3b1c2\n",
+    "quiz": [
+     {
+      "prompt": "When do you write down a letter and its count?",
+      "options": [
+       "When the next letter is different or the text ends",
+       "Only once, at the end of the text",
+       "After every single letter"
+      ],
+      "answer": 0,
+      "explanation": "A run is finished exactly when the next character differs, or there is no next character."
+     },
+     {
+      "prompt": "What is \"zz\" compressed this way?",
+      "options": [
+       "z2",
+       "2z",
+       "zz"
+      ],
+      "answer": 0,
+      "explanation": "The character comes first and then the length of its run."
+     }
+    ],
+    "challenge": "run-length-encoding",
+    "more": []
+   },
+   {
+    "slug": "sorting",
+    "module": "Collections",
+    "title": "Sorting",
+    "text": "Sorting rearranges a list from smallest to largest. There is one trap: text sorts letter by letter, so `\"10\"` comes before `\"9\"` because the character `1` comes before `9`. Convert text to numbers before you sort numbers.\n\nSorting also simplifies puzzles with a few values. If you sort the three sides of a triangle, the longest side is always last, so one comparison tells you whether a triangle can exist.\n\nIn TypeScript, `sort()` with no arguments still compares items as text, even for numbers. Pass `(a, b) => a - b` to sort numerically.",
+    "example": "console.log([\"10\", \"9\", \"2\", \"33\"].sort().join(\" \"));\nconsole.log([10, 9, 2, 33].sort((a, b) => a - b).join(\" \"));\n",
+    "output": "10 2 33 9\n2 9 10 33\n",
+    "quiz": [
+     {
+      "prompt": "In text order, which of \"10\" and \"9\" comes first?",
+      "options": [
+       "Neither, they are equal",
+       "\"10\", because \"1\" comes before \"9\"",
+       "\"9\", because nine is smaller than ten"
+      ],
+      "answer": 1,
+      "explanation": "Text is compared one character at a time, from the left."
+     },
+     {
+      "prompt": "How do you sort numbers that arrived as text?",
+      "options": [
+       "They cannot be sorted",
+       "Sort first, then convert",
+       "Convert them to numbers first, then sort"
+      ],
+      "answer": 2,
+      "explanation": "Once they are numbers, the order is numeric."
+     }
+    ],
+    "challenge": "sort-numbers",
+    "more": [
+     "triangle-type"
+    ]
+   },
+   {
+    "slug": "running-best",
+    "module": "Collections",
+    "title": "Finding the best so far",
+    "text": "You do not need to sort a list to find its largest value. Walk through it once and remember the best so far, replacing it whenever you meet something better.\n\nThe second largest value works the same way with two variables. When a number beats the largest, the old largest becomes the second. When it lies between the two, it replaces the second. Start from the first number of the list rather than 0, because every number might be negative.\n\nIn TypeScript, `-Infinity` is a valid `number` and smaller than any other, so it makes a safe starting value. `nums.slice(1)` is the array without its first item.",
+    "example": "const nums = [4, 9, 7, 9, 2];\nlet first = nums[0];\nlet second = -Infinity;\nfor (const n of nums.slice(1)) {\n  if (n > first) {\n    second = first;\n    first = n;\n  } else if (n < first && n > second) {\n    second = n;\n  }\n}\nconsole.log(first, second);\n",
+    "output": "9 7\n",
+    "quiz": [
+     {
+      "prompt": "Why start from the first number instead of 0 when looking for the largest?",
+      "options": [
+       "Every number in the list might be negative",
+       "It makes the loop faster",
+       "Zero is not a valid number"
+      ],
+      "answer": 0,
+      "explanation": "A start of 0 would beat a list of negative numbers."
+     },
+     {
+      "prompt": "In the example, why is the second 9 not counted as the second largest?",
+      "options": [
+       "Loops skip repeated numbers",
+       "Because it comes late in the list",
+       "It equals the largest, and the answer must be a different value"
+      ],
+      "answer": 2,
+      "explanation": "The checks use n < first, so a copy of the maximum is ignored."
+     }
+    ],
+    "challenge": "second-largest",
+    "more": [
+     "min-and-max"
+    ]
+   },
+   {
+    "slug": "sets",
+    "module": "Collections",
+    "title": "Sets and removing duplicates",
+    "text": "A set stores each value at most once and can answer \"have I seen this?\" almost instantly. A list has to be searched item by item.\n\nTo remove duplicates while keeping the original order, walk through the items and keep each one only the first time you see it, recording what you have seen in a set.\n\nIn TypeScript, `new Set<string>()` tells the compiler what the set holds, so adding a number by mistake is an error.",
+    "example": "const seen = new Set<string>();\nconst out: string[] = [];\nfor (const w of \"a b a c b\".split(\" \")) {\n  if (!seen.has(w)) {\n    seen.add(w);\n    out.push(w);\n  }\n}\nconsole.log(out.join(\" \"), seen.size);\n",
+    "output": "a b c 3\n",
+    "quiz": [
+     {
+      "prompt": "Why is checking a set faster than scanning a list?",
+      "options": [
+       "A set holds fewer items",
+       "A set is always sorted",
+       "A set finds an item directly instead of looking at every entry"
+      ],
+      "answer": 2,
+      "explanation": "Sets are built for fast membership tests."
+     },
+     {
+      "prompt": "What does a set do when you add a value it already holds?",
+      "options": [
+       "Nothing: it keeps one copy",
+       "It raises an error",
+       "It stores a second copy"
+      ],
+      "answer": 0,
+      "explanation": "Each value is stored at most once."
+     }
+    ],
+    "challenge": "remove-duplicates",
+    "more": []
+   },
+   {
+    "slug": "decimals",
+    "module": "Numbers",
+    "title": "Decimals and precision",
+    "text": "Computers store most decimal fractions as binary approximations, so tiny errors appear: `0.1 + 0.2` is a hair more than `0.3`. Format a number to the decimals you need when you print it, and do not compare calculated decimals with `==`. Check that their difference is smaller than a tolerance instead.\n\nA temperature converter shows another trap: `c * 9 / 5 + 32` must use decimals. With whole-number division the remainder is thrown away.\n\nIn TypeScript there is one `number` type for whole and decimal values, and `x.toFixed(2)` returns text with two decimals. Use `Math.abs` for tolerance checks.",
+    "example": "const total = 0.1 + 0.2;\nconsole.log(total);\nconsole.log(total.toFixed(2));\nconsole.log(Math.abs(total - 0.3) < 1e-9);\n",
+    "output": "0.30000000000000004\n0.30\ntrue\n",
+    "quiz": [
+     {
+      "prompt": "Why can 0.1 + 0.2 differ slightly from 0.3?",
+      "options": [
+       "Decimals cannot be added",
+       "Computers store most decimals as binary approximations",
+       "It is a bug in the language"
+      ],
+      "answer": 1,
+      "explanation": "Many decimal fractions have no exact binary form."
+     },
+     {
+      "prompt": "How should you compare two calculated decimals?",
+      "options": [
+       "Convert both to text first",
+       "Check that they differ by less than a small tolerance",
+       "Always use =="
+      ],
+      "answer": 1,
+      "explanation": "Rounding errors make exact equality unreliable."
+     }
+    ],
+    "challenge": "celsius-to-fahrenheit",
+    "more": []
+   },
+   {
+    "slug": "divisibility",
+    "module": "Numbers",
+    "title": "Divisibility, GCD and primes",
+    "text": "The remainder operator `%` tells you whether one number divides another: `a % b == 0` means `b` divides `a`. Many puzzles are this idea in disguise, such as leap years: a year is divisible by 4, except centuries, unless it is divisible by 400.\n\nEuclid's algorithm finds the greatest common divisor by replacing the pair `(a, b)` with `(b, a % b)` until `b` is 0. A number is prime when nothing from 2 up to its square root divides it. Any factor above the square root has a partner below it, so testing further would be wasted work.\n\nIn TypeScript, annotate the parameters and result, as in `function gcd(a: number, b: number): number`, and the compiler checks every call.",
+    "example": "function gcd(a: number, b: number): number {\n  while (b !== 0) {\n    const t = b;\n    b = a % b;\n    a = t;\n  }\n  return a;\n}\n\nfunction isPrime(n: number): boolean {\n  if (n < 2) return false;\n  for (let d = 2; d * d <= n; d++) {\n    if (n % d === 0) return false;\n  }\n  return true;\n}\n\nconsole.log(gcd(48, 18), isPrime(29), isPrime(21));\n",
+    "output": "6 true false\n",
+    "quiz": [
+     {
+      "prompt": "Why is it enough to test divisors up to the square root of n?",
+      "options": [
+       "The square root is always a divisor",
+       "Larger divisors are not allowed",
+       "Any factor above the square root has a partner below it"
+      ],
+      "answer": 2,
+      "explanation": "If n = a x b, one of a and b is at most the square root."
+     },
+     {
+      "prompt": "What is a % b when b divides a exactly?",
+      "options": [
+       "b",
+       "1",
+       "0"
+      ],
+      "answer": 2,
+      "explanation": "No remainder is left over."
+     }
+    ],
+    "challenge": "prime-check",
+    "more": [
+     "gcd",
+     "leap-year"
+    ]
+   },
+   {
+    "slug": "while-state",
+    "module": "Numbers",
+    "title": "Loops that depend on changing state",
+    "text": "Use `for` when you know how many repetitions you need. Use a condition loop (`while`) when you stop on a condition, such as \"until the number reaches 1\". Something inside the loop must change the state, or the loop never ends.\n\nA counter records how many steps were taken. The same pattern converts a number to binary: divide by 2 again and again and collect the remainders. Read backwards, they are the binary digits.\n\nIn TypeScript, `while (n % 2 === 0) { ... }` works just as in JavaScript, and `let` lets you change the variables it uses.",
+    "example": "let n = 40;\nlet halvings = 0;\nwhile (n % 2 === 0) {\n  n /= 2;\n  halvings++;\n}\nconsole.log(halvings, n);\n",
+    "output": "3 5\n",
+    "quiz": [
+     {
+      "prompt": "What can make a while loop run forever?",
+      "options": [
+       "Using more than one variable",
+       "A condition that starts out true",
+       "Nothing inside it changes the state, so the condition never becomes false"
+      ],
+      "answer": 2,
+      "explanation": "Each round must move closer to the end."
+     },
+     {
+      "prompt": "When is a while loop a better fit than a for loop?",
+      "options": [
+       "When you do not know in advance how many repetitions you need",
+       "When the loop body is long",
+       "When you want fewer lines of code"
+      ],
+      "answer": 0,
+      "explanation": "You stop when a condition is reached, not after a fixed count."
+     }
+    ],
+    "challenge": "collatz-steps",
+    "more": [
+     "to-binary"
+    ]
+   },
+   {
+    "slug": "nested-loops",
+    "module": "Numbers",
+    "title": "Nested loops and early exits",
+    "text": "A loop inside a loop is a nested loop. To count the primes up to `n`, the outer loop visits every number and the inner loop tests its divisors.\n\n`break` leaves the innermost loop as soon as the answer is known. Without it the program still gives the right answer, but it wastes work. A flag variable such as `prime` carries the inner loop's finding back out to the outer loop.\n\nIn TypeScript, `break` leaves only the innermost loop, and `let prime = true` is inferred as a `boolean`.",
+    "example": "let count = 0;\nfor (let k = 2; k <= 30; k++) {\n  let prime = true;\n  for (let d = 2; d * d <= k; d++) {\n    if (k % d === 0) {\n      prime = false;\n      break;\n    }\n  }\n  if (prime) count++;\n}\nconsole.log(count);\n",
+    "output": "10\n",
+    "quiz": [
+     {
+      "prompt": "What does break do inside the inner loop?",
+      "options": [
+       "It stops the whole program",
+       "It ends both loops",
+       "It leaves the inner loop only"
+      ],
+      "answer": 2,
+      "explanation": "The outer loop carries on with its next value."
+     },
+     {
+      "prompt": "Why leave the inner loop as soon as a divisor is found?",
+      "options": [
+       "The loop would otherwise give a wrong answer",
+       "The answer is already known, so more testing is wasted work",
+       "The compiler requires it"
+      ],
+      "answer": 1,
+      "explanation": "One divisor is enough to show that a number is not prime."
+     }
+    ],
+    "challenge": "count-primes",
+    "more": []
+   },
+   {
+    "slug": "recursion",
+    "module": "Algorithms",
+    "title": "Recursion",
+    "text": "A recursive function solves a problem by calling itself on a smaller version of it. Every recursive function needs a base case: the simplest input, answered directly, which stops the calls. For the factorial, `0! = 1`, and otherwise `n! = n x (n-1)!`. The same shape gives powers: `a^0 = 1` and `a^b = a x a^(b-1)`.\n\nRecursion is not always the best tool. A plain recursive Fibonacci recomputes the same values again and again and becomes hopelessly slow for `n = 50`. A loop that keeps the last two values does the same job instantly.\n\nTypeScript compiles to JavaScript, so the same call-stack limit applies: prefer a loop when the depth could reach thousands.",
+    "example": "function fact(n: number): number {\n  if (n <= 1) return 1;\n  return n * fact(n - 1);\n}\n\nfunction power(a: number, b: number): number {\n  if (b === 0) return 1;\n  return a * power(a, b - 1);\n}\n\nfunction fib(n: number): number {\n  let a = 0, b = 1;\n  for (let i = 0; i < n; i++) {\n    [a, b] = [b, a + b];\n  }\n  return a;\n}\n\nconsole.log(fact(5), fib(10), power(2, 10));\n",
+    "output": "120 55 1024\n",
+    "quiz": [
+     {
+      "prompt": "What is a base case?",
+      "options": [
+       "The first call a program makes",
+       "The simplest input, answered directly without another call",
+       "The largest input a function accepts"
+      ],
+      "answer": 1,
+      "explanation": "Without a base case the calls never stop."
+     },
+     {
+      "prompt": "Why is plain recursive Fibonacci slow for n = 50?",
+      "options": [
+       "Recursion is always slow",
+       "It recomputes the same values again and again",
+       "The numbers are too large to store"
+      ],
+      "answer": 1,
+      "explanation": "A loop that remembers the last two values avoids the repeated work."
+     }
+    ],
+    "challenge": "fibonacci",
+    "more": [
+     "factorial",
+     "power"
+    ]
+   },
+   {
+    "slug": "kadane",
+    "module": "Algorithms",
+    "title": "Remembering what matters: running totals",
+    "text": "Some problems look like they need every possible combination, yet can be solved in one pass by remembering a single running value. Take the maximum subarray: the largest sum of neighbouring numbers.\n\nKeep two variables. `cur` is the best sum of a run that ends at the current number, and `best` is the best seen so far. For each number `x`, either extend the run (`cur + x`) or start fresh at `x`, whichever is larger: a negative running total only drags the sum down, so drop it. This is called Kadane's algorithm.\n\nIn TypeScript, `Math.max` takes numbers and returns a `number`, so `cur` and `best` are inferred as `number`.",
+    "example": "const nums = [2, -1, 2, -1, 3, -9, 2];\nlet cur = nums[0];\nlet best = nums[0];\nfor (const x of nums.slice(1)) {\n  cur = Math.max(x, cur + x);\n  best = Math.max(best, cur);\n}\nconsole.log(best);\n",
+    "output": "5\n",
+    "quiz": [
+     {
+      "prompt": "In the loop, what does cur hold?",
+      "options": [
+       "The sum of the whole list so far",
+       "The best sum of a run that ends at the current number",
+       "The largest single number seen"
+      ],
+      "answer": 1,
+      "explanation": "best remembers the winner over all positions."
+     },
+     {
+      "prompt": "Why use max(x, cur + x) instead of always adding x?",
+      "options": [
+       "A negative running total should be dropped and the run restarted at x",
+       "It makes the loop run fewer times",
+       "Adding is not allowed for negative numbers"
+      ],
+      "answer": 0,
+      "explanation": "Starting fresh at x beats carrying a loss forward."
+     }
+    ],
+    "challenge": "max-subarray",
+    "more": []
+   }
+  ]
+ },
+ {
+  "slug": "go-advanced",
+  "language": "go",
+  "level": "advanced",
+  "title": "Go Advanced: Dynamic Programming and Search",
+  "summary": "Efficiency, binary search, dynamic programming, backtracking and modular arithmetic in Go.",
+  "lessons": [
+   {
+    "slug": "complexity",
+    "module": "Efficiency",
+    "title": "Counting the work: how fast does it grow?",
+    "text": "A program that is fine for 10 items can be hopeless for a million. To judge a solution, count how much work it does as the input grows.\n\nChecking every pair in a list of n items makes about n x n / 2 comparisons: twice as many items means about four times the work. Remembering what you have already seen in a map or set lets you handle each item with one quick lookup, so the work grows in step with the list. Programmers write these growth rates as O(n squared) and O(n).\n\nThe price is memory: the map has to store the numbers it has seen. Trading memory for speed is one of the most common ideas in programming.\n\nIn Go, a `map[int]bool` makes a good set: `seen[x] = true` records a value and `seen[k-x]` reads `false` when it is missing.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tk := 21\n\tnums := make([]int, 20)\n\tfor i := range nums {\n\t\tnums[i] = i + 1\n\t}\n\tslow := 0\n\tfor i := 0; i < len(nums); i++ {\n\t\tfor j := i + 1; j < len(nums); j++ {\n\t\t\tslow++ // one comparison\n\t\t}\n\t}\n\tseen := map[int]bool{}\n\tfast, pairs := 0, 0\n\tfor _, x := range nums {\n\t\tfast++\n\t\tif seen[k-x] {\n\t\t\tpairs++\n\t\t}\n\t\tseen[x] = true\n\t}\n\tfmt.Println(pairs, slow, fast)\n}\n",
+    "output": "10 190 20\n",
+    "quiz": [
+     {
+      "prompt": "If a list grows from 1,000 to 2,000 items, how does the work of a check-every-pair loop change?",
+      "options": [
+       "It doubles",
+       "It stays the same",
+       "It grows about four times"
+      ],
+      "answer": 2,
+      "explanation": "Pairs grow with n times n, so doubling n quadruples the work."
+     },
+     {
+      "prompt": "How does the set-based version get faster?",
+      "options": [
+       "It remembers earlier numbers, so each new number needs one quick lookup",
+       "It skips half of the list",
+       "It sorts the list first"
+      ],
+      "answer": 0,
+      "explanation": "One lookup per item means the work grows in step with the list."
+     }
+    ],
+    "challenge": "two-sum-pairs",
+    "more": []
+   },
+   {
+    "slug": "binary-search",
+    "module": "Efficiency",
+    "title": "Binary search: halve the problem",
+    "text": "To find a name in a phone book you do not read every page. You open it in the middle, see whether your name comes before or after, and throw away half the book. Repeat, and you find any name in a handful of steps.\n\nBinary search does exactly this on a sorted list. Keep two ends, `lo` and `hi`. Look at the middle item: if it is the target you are done, if it is too small move `lo` past it, if it is too big move `hi` before it. Each round halves what is left, so a million items need only about 20 steps.\n\nThe list must be sorted. On an unsorted list, binary search gives wrong answers without any warning.\n\nIn Go, `(lo + hi) / 2` is whole-number division, which is what you want for a middle index. The standard library has `sort.SearchInts`, but writing the loop yourself is the best way to learn it.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tnums := make([]int, 15)\n\tfor i := range nums {\n\t\tnums[i] = 2*i + 1\n\t}\n\tlo, hi, steps, found := 0, len(nums)-1, 0, -1\n\tfor lo <= hi {\n\t\tsteps++\n\t\tmid := (lo + hi) / 2\n\t\tif nums[mid] == 23 {\n\t\t\tfound = mid\n\t\t\tbreak\n\t\t}\n\t\tif nums[mid] < 23 {\n\t\t\tlo = mid + 1\n\t\t} else {\n\t\t\thi = mid - 1\n\t\t}\n\t}\n\tfmt.Println(found, steps)\n}\n",
+    "output": "11 2\n",
+    "quiz": [
+     {
+      "prompt": "What must be true about the list for binary search to work?",
+      "options": [
+       "It must be sorted",
+       "It must have an even length",
+       "It must contain no negative numbers"
+      ],
+      "answer": 0,
+      "explanation": "Throwing away half the list is only safe when the order tells you which half."
+     },
+     {
+      "prompt": "About how many steps does binary search need for 1,000,000 sorted items?",
+      "options": [
+       "About 500,000",
+       "About 1,000",
+       "About 20"
+      ],
+      "answer": 2,
+      "explanation": "Halving a million twenty times reaches 1."
+     }
+    ],
+    "challenge": "binary-search",
+    "more": [
+     "sort-numbers"
+    ]
+   },
+   {
+    "slug": "expand-centre",
+    "module": "Efficiency",
+    "title": "Smarter than brute force: expanding from a centre",
+    "text": "A palindrome reads the same forwards and backwards. To find the longest palindromic piece inside a word, the brute-force way tests every substring, which is a lot of work.\n\nNotice that every palindrome has a centre: one letter in the middle (as in `aba`) or the gap between two letters (as in `abba`). From each possible centre, grow outwards one letter on each side for as long as the two letters match. A word of n letters has about 2n centres, and each grows at most n steps, so the work is far smaller than testing every substring.\n\nIn Go, a small function value such as `expand := func(l, r int) { ... }` can change the outer variable `best` directly, so you do not need to return anything.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ts := \"babad\"\n\tbest := 0\n\texpand := func(l, r int) {\n\t\tfor l >= 0 && r < len(s) && s[l] == s[r] {\n\t\t\tl--\n\t\t\tr++\n\t\t}\n\t\tif r-l-1 > best {\n\t\t\tbest = r - l - 1\n\t\t}\n\t}\n\tfor i := range s {\n\t\texpand(i, i)\n\t\texpand(i, i+1)\n\t}\n\tfmt.Println(best)\n}\n",
+    "output": "3\n",
+    "quiz": [
+     {
+      "prompt": "What is the centre of an even-length palindrome such as \"abba\"?",
+      "options": [
+       "The first letter",
+       "There is no centre",
+       "The gap between the two middle letters"
+      ],
+      "answer": 2,
+      "explanation": "The two b's mirror each other around the gap between them."
+     },
+     {
+      "prompt": "Why is expanding from centres faster than checking every substring?",
+      "options": [
+       "It skips the last letter",
+       "Each centre grows only while the letters keep matching",
+       "It works on a sorted copy of the word"
+      ],
+      "answer": 1,
+      "explanation": "A centre stops as soon as the two ends differ."
+     }
+    ],
+    "challenge": "longest-palindrome",
+    "more": [
+     "palindrome"
+    ]
+   },
+   {
+    "slug": "memoisation",
+    "module": "Dynamic programming",
+    "title": "Never solve the same problem twice",
+    "text": "Some problems break into smaller versions of themselves, and those smaller versions repeat. Counting the paths through a grid is one: the number of ways to reach a cell is the number of ways to reach the cell above it plus the number of ways to reach the cell to its left.\n\nA plain recursive solution answers the same question again and again and gets very slow. Memoisation fixes that with a cache: before computing an answer, check whether you already have it. If so, return it. If not, compute it once and store it. This is the first idea of dynamic programming.\n\nWith a cache, the work is just the number of different questions, here rows times columns.\n\nIn Go, an array such as `[2]int` can be a map key, so `memo[[2]int{r, c}]` stores one answer per cell. A recursive function that calls itself must be declared first with `var paths func(r, c int) int`.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tmemo := map[[2]int]int{}\n\tvar paths func(r, c int) int\n\tpaths = func(r, c int) int {\n\t\tif r == 0 || c == 0 {\n\t\t\treturn 1\n\t\t}\n\t\tkey := [2]int{r, c}\n\t\tif v, ok := memo[key]; ok {\n\t\t\treturn v\n\t\t}\n\t\tmemo[key] = paths(r-1, c) + paths(r, c-1)\n\t\treturn memo[key]\n\t}\n\tfmt.Println(paths(5, 5), len(memo))\n}\n",
+    "output": "252 25\n",
+    "quiz": [
+     {
+      "prompt": "What does memoisation do?",
+      "options": [
+       "It makes the program use less memory",
+       "It stores each answer so it is computed only once",
+       "It sorts the answers"
+      ],
+      "answer": 1,
+      "explanation": "The cache trades a little memory for a lot of saved work."
+     },
+     {
+      "prompt": "Why does the cached version stay fast on a bigger grid?",
+      "options": [
+       "Bigger grids have fewer paths",
+       "There are only rows times columns different questions to answer",
+       "The cache is cleared on every call"
+      ],
+      "answer": 1,
+      "explanation": "Each cell is worked out once, however many paths run through it."
+     }
+    ],
+    "challenge": "grid-paths",
+    "more": []
+   },
+   {
+    "slug": "dp-coins",
+    "module": "Dynamic programming",
+    "title": "Building a table of answers",
+    "text": "Memoisation works from the big question down. You can also work from the small questions up, filling a table in order so that every answer you need is already there. This is the other classic form of dynamic programming.\n\nTake the fewest coins that make an amount. The table `best[v]` holds the fewest coins for exactly `v`. It starts with `best[0] = 0`, because zero coins make zero. For every larger `v`, try each coin `c` that fits: the answer could be one coin more than `best[v - c]`. Keep the smallest, and remember that some amounts are impossible.\n\nIn Go, use `-1` to mean \"impossible\" and check `best[v-c] >= 0` before using it. A slice made with `make([]int, amount+1)` starts filled with zeros.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc fewest(amount int, coins []int) int {\n\tbest := make([]int, amount+1)\n\tfor v := 1; v <= amount; v++ {\n\t\tbest[v] = -1\n\t\tfor _, c := range coins {\n\t\t\tif c <= v && best[v-c] >= 0 && (best[v] < 0 || best[v-c]+1 < best[v]) {\n\t\t\t\tbest[v] = best[v-c] + 1\n\t\t\t}\n\t\t}\n\t}\n\treturn best[amount]\n}\n\nfunc main() {\n\tfmt.Println(fewest(11, []int{1, 2, 5}), fewest(3, []int{2}))\n}\n",
+    "output": "3 -1\n",
+    "quiz": [
+     {
+      "prompt": "In the coin table, what does best[v] mean?",
+      "options": [
+       "The number of ways to make v",
+       "The fewest coins that make exactly v",
+       "The largest coin that fits into v"
+      ],
+      "answer": 1,
+      "explanation": "Every entry answers the same question for a different amount."
+     },
+     {
+      "prompt": "Why does the table start with best[0] = 0?",
+      "options": [
+       "It marks the largest coin",
+       "Arrays always start at zero",
+       "Zero coins make zero, and every other answer is built on top of it"
+      ],
+      "answer": 2,
+      "explanation": "Each answer is one coin plus an earlier answer, so the chain must start somewhere."
+     }
+    ],
+    "challenge": "coin-change",
+    "more": []
+   },
+   {
+    "slug": "dp-sequences",
+    "module": "Dynamic programming",
+    "title": "Dynamic programming on sequences",
+    "text": "Dynamic programming also works on lists. Take the longest increasing subsequence: the longest group of numbers, in their original order but with gaps allowed, that keeps going up.\n\nLet `best[i]` be the length of the longest increasing subsequence that ends at position i. Position `i` can extend any earlier position `j` whose number is smaller, so `best[i]` is one more than the best of those, or 1 if there are none. The answer to the whole problem is the largest value in the table.\n\nChoosing the right meaning for the table, here \"ends at i\", is most of the skill.\n\nIn Go 1.21 and later, `max` is built in, so `best[i] = max(best[i], best[j]+1)` works directly. `strings.Trim(fmt.Sprint(best), \"[]\")` prints a slice without its brackets.",
+    "example": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\ta := []int{10, 9, 2, 5, 3, 7, 101, 18}\n\tbest := make([]int, len(a))\n\tres := 0\n\tfor i := range a {\n\t\tbest[i] = 1\n\t\tfor j := 0; j < i; j++ {\n\t\t\tif a[j] < a[i] {\n\t\t\t\tbest[i] = max(best[i], best[j]+1)\n\t\t\t}\n\t\t}\n\t\tres = max(res, best[i])\n\t}\n\tfmt.Println(strings.Trim(fmt.Sprint(best), \"[]\"), \"|\", res)\n}\n",
+    "output": "1 1 1 2 2 3 4 4 | 4\n",
+    "quiz": [
+     {
+      "prompt": "What does best[i] store in this table?",
+      "options": [
+       "The largest number up to position i",
+       "The length of the longest increasing subsequence that ends at position i",
+       "How many numbers are smaller than a[i]"
+      ],
+      "answer": 1,
+      "explanation": "Fixing where the subsequence ends makes each answer depend only on earlier answers."
+     },
+     {
+      "prompt": "How is best[i] worked out?",
+      "options": [
+       "The sum of all earlier results",
+       "The average of the earlier results",
+       "One more than the best earlier result among smaller numbers"
+      ],
+      "answer": 2,
+      "explanation": "Position i extends the best subsequence that ends in a smaller number."
+     }
+    ],
+    "challenge": "longest-increasing-subsequence",
+    "more": []
+   },
+   {
+    "slug": "backtracking",
+    "module": "Search and numbers",
+    "title": "Backtracking: try, check, undo",
+    "text": "Some problems ask you to choose from many options, where most combinations are wrong. Backtracking builds an answer one choice at a time. After each choice it checks whether the answer can still work. If it can, it goes deeper. If it cannot, it undoes the last choice and tries the next option.\n\nCounting the subsets of a list that add up to a target is a small example: for each number, either take it or skip it. When the remaining target hits 0 you have found one. If it goes below 0 or the numbers run out, stop early because this branch is hopeless. The queens puzzle works the same way, placing one queen per row and undoing a placement when a row has no safe square.\n\nIn Go, a recursive helper stored in a variable must be declared before it is defined: `var count func(i, remaining int) int`, then `count = func(...) int { ... }`.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tnums := []int{1, 2, 3, 4}\n\tvar count func(i, remaining int) int\n\tcount = func(i, remaining int) int {\n\t\tif remaining == 0 {\n\t\t\treturn 1\n\t\t}\n\t\tif i == len(nums) || remaining < 0 {\n\t\t\treturn 0\n\t\t}\n\t\treturn count(i+1, remaining-nums[i]) + count(i+1, remaining)\n\t}\n\tfmt.Println(count(0, 5))\n}\n",
+    "output": "2\n",
+    "quiz": [
+     {
+      "prompt": "What does backtracking do when a choice leads nowhere?",
+      "options": [
+       "It starts again from the very beginning",
+       "It undoes the choice and tries the next option",
+       "It stops the whole program"
+      ],
+      "answer": 1,
+      "explanation": "Only the last choice is undone, so earlier good choices are kept."
+     },
+     {
+      "prompt": "Why return early when remaining is below 0?",
+      "options": [
+       "Negative numbers cannot be stored",
+       "Going further cannot help, so the branch is abandoned",
+       "To keep the list sorted"
+      ],
+      "answer": 1,
+      "explanation": "Cutting off hopeless branches is what makes backtracking faster than trying everything."
+     }
+    ],
+    "challenge": "count-queens",
+    "more": []
+   },
+   {
+    "slug": "modular",
+    "module": "Search and numbers",
+    "title": "Huge numbers and remainders",
+    "text": "Some answers are far too big to write down: `2` to the power `1,000,000,000` has hundreds of millions of digits. Often only the remainder after dividing by some `m` is wanted. The key fact is that you can take the remainder at every step and get the same final answer: `(a * b) % m` equals `((a % m) * (b % m)) % m`. Numbers then stay small all the way.\n\nExponentiation by squaring adds a second trick. To compute `a` to the power `b`, keep a `base` and a `result`. When `b` is odd, multiply `result` by `base`. Then square `base` and halve `b`. A power of a billion needs only about 30 rounds instead of a billion multiplications.\n\nIn Go, an `int` is 64 bits. The product of two numbers below about 3 billion fits, but anything larger overflows silently and gives wrong answers, so take the remainder before every multiplication.",
+    "example": "package main\n\nimport \"fmt\"\n\nfunc modPow(a, b, m int) int {\n\tresult, base := 1%m, a%m\n\tfor b > 0 {\n\t\tif b%2 == 1 {\n\t\t\tresult = result * base % m\n\t\t}\n\t\tbase = base * base % m\n\t\tb /= 2\n\t}\n\treturn result\n}\n\nfunc main() {\n\tfmt.Println(modPow(2, 100, 1000), 12345*67890%97)\n}\n",
+    "output": "376 31\n",
+    "quiz": [
+     {
+      "prompt": "Why take the remainder after every multiplication?",
+      "options": [
+       "Multiplying large numbers is not allowed",
+       "The remainder makes the answer exact",
+       "The numbers stay small instead of growing without limit"
+      ],
+      "answer": 2,
+      "explanation": "Taking a remainder early never changes the final remainder."
+     },
+     {
+      "prompt": "About how many rounds does exponentiation by squaring need for a power of 1,000,000,000?",
+      "options": [
+       "About 500",
+       "About 1,000,000,000",
+       "About 30"
+      ],
+      "answer": 2,
+      "explanation": "Halving the exponent each round reaches 0 after about 30 rounds."
+     }
+    ],
+    "challenge": "mod-pow",
+    "more": [
+     "power"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "python-advanced",
+  "language": "python",
+  "level": "advanced",
+  "title": "Python Advanced: Dynamic Programming and Search",
+  "summary": "Efficiency, binary search, dynamic programming, backtracking and modular arithmetic in Python.",
+  "lessons": [
+   {
+    "slug": "complexity",
+    "module": "Efficiency",
+    "title": "Counting the work: how fast does it grow?",
+    "text": "A program that is fine for 10 items can be hopeless for a million. To judge a solution, count how much work it does as the input grows.\n\nChecking every pair in a list of n items makes about n x n / 2 comparisons: twice as many items means about four times the work. Remembering what you have already seen in a map or set lets you handle each item with one quick lookup, so the work grows in step with the list. Programmers write these growth rates as O(n squared) and O(n).\n\nThe price is memory: the map has to store the numbers it has seen. Trading memory for speed is one of the most common ideas in programming.\n\nIn Python, a `set()` answers `x in seen` in one quick step, however large it is.",
+    "example": "k = 21\nnums = list(range(1, 21))\nslow = 0\nfor i in range(len(nums)):\n    for j in range(i + 1, len(nums)):\n        slow += 1  # one comparison\nseen = set()\nfast = 0\npairs = 0\nfor x in nums:\n    fast += 1\n    if k - x in seen:\n        pairs += 1\n    seen.add(x)\nprint(pairs, slow, fast)\n",
+    "output": "10 190 20\n",
+    "quiz": [
+     {
+      "prompt": "If a list grows from 1,000 to 2,000 items, how does the work of a check-every-pair loop change?",
+      "options": [
+       "It doubles",
+       "It stays the same",
+       "It grows about four times"
+      ],
+      "answer": 2,
+      "explanation": "Pairs grow with n times n, so doubling n quadruples the work."
+     },
+     {
+      "prompt": "How does the set-based version get faster?",
+      "options": [
+       "It remembers earlier numbers, so each new number needs one quick lookup",
+       "It skips half of the list",
+       "It sorts the list first"
+      ],
+      "answer": 0,
+      "explanation": "One lookup per item means the work grows in step with the list."
+     }
+    ],
+    "challenge": "two-sum-pairs",
+    "more": []
+   },
+   {
+    "slug": "binary-search",
+    "module": "Efficiency",
+    "title": "Binary search: halve the problem",
+    "text": "To find a name in a phone book you do not read every page. You open it in the middle, see whether your name comes before or after, and throw away half the book. Repeat, and you find any name in a handful of steps.\n\nBinary search does exactly this on a sorted list. Keep two ends, `lo` and `hi`. Look at the middle item: if it is the target you are done, if it is too small move `lo` past it, if it is too big move `hi` before it. Each round halves what is left, so a million items need only about 20 steps.\n\nThe list must be sorted. On an unsorted list, binary search gives wrong answers without any warning.\n\nIn Python, use `//` for whole-number division: `mid = (lo + hi) // 2`. The standard library has a `bisect` module, but writing the loop yourself is the best way to learn it.",
+    "example": "nums = list(range(1, 30, 2))\nlo, hi = 0, len(nums) - 1\nsteps = 0\nfound = -1\nwhile lo <= hi:\n    steps += 1\n    mid = (lo + hi) // 2\n    if nums[mid] == 23:\n        found = mid\n        break\n    if nums[mid] < 23:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(found, steps)\n",
+    "output": "11 2\n",
+    "quiz": [
+     {
+      "prompt": "What must be true about the list for binary search to work?",
+      "options": [
+       "It must be sorted",
+       "It must have an even length",
+       "It must contain no negative numbers"
+      ],
+      "answer": 0,
+      "explanation": "Throwing away half the list is only safe when the order tells you which half."
+     },
+     {
+      "prompt": "About how many steps does binary search need for 1,000,000 sorted items?",
+      "options": [
+       "About 500,000",
+       "About 1,000",
+       "About 20"
+      ],
+      "answer": 2,
+      "explanation": "Halving a million twenty times reaches 1."
+     }
+    ],
+    "challenge": "binary-search",
+    "more": [
+     "sort-numbers"
+    ]
+   },
+   {
+    "slug": "expand-centre",
+    "module": "Efficiency",
+    "title": "Smarter than brute force: expanding from a centre",
+    "text": "A palindrome reads the same forwards and backwards. To find the longest palindromic piece inside a word, the brute-force way tests every substring, which is a lot of work.\n\nNotice that every palindrome has a centre: one letter in the middle (as in `aba`) or the gap between two letters (as in `abba`). From each possible centre, grow outwards one letter on each side for as long as the two letters match. A word of n letters has about 2n centres, and each grows at most n steps, so the work is far smaller than testing every substring.\n\nIn Python, loop over the two kinds of centre with `for l, r in ((i, i), (i, i + 1))`, and update `best` with `max`.",
+    "example": "s = \"babad\"\nbest = 0\nfor i in range(len(s)):\n    for l, r in ((i, i), (i, i + 1)):\n        while l >= 0 and r < len(s) and s[l] == s[r]:\n            l -= 1\n            r += 1\n        best = max(best, r - l - 1)\nprint(best)\n",
+    "output": "3\n",
+    "quiz": [
+     {
+      "prompt": "What is the centre of an even-length palindrome such as \"abba\"?",
+      "options": [
+       "The first letter",
+       "There is no centre",
+       "The gap between the two middle letters"
+      ],
+      "answer": 2,
+      "explanation": "The two b's mirror each other around the gap between them."
+     },
+     {
+      "prompt": "Why is expanding from centres faster than checking every substring?",
+      "options": [
+       "It skips the last letter",
+       "Each centre grows only while the letters keep matching",
+       "It works on a sorted copy of the word"
+      ],
+      "answer": 1,
+      "explanation": "A centre stops as soon as the two ends differ."
+     }
+    ],
+    "challenge": "longest-palindrome",
+    "more": [
+     "palindrome"
+    ]
+   },
+   {
+    "slug": "memoisation",
+    "module": "Dynamic programming",
+    "title": "Never solve the same problem twice",
+    "text": "Some problems break into smaller versions of themselves, and those smaller versions repeat. Counting the paths through a grid is one: the number of ways to reach a cell is the number of ways to reach the cell above it plus the number of ways to reach the cell to its left.\n\nA plain recursive solution answers the same question again and again and gets very slow. Memoisation fixes that with a cache: before computing an answer, check whether you already have it. If so, return it. If not, compute it once and store it. This is the first idea of dynamic programming.\n\nWith a cache, the work is just the number of different questions, here rows times columns.\n\nIn Python, a tuple such as `(r, c)` can be a dictionary key. The standard library can do this caching for you with `functools.cache`, but doing it by hand shows what happens.",
+    "example": "memo = {}\n\n\ndef paths(r, c):\n    if r == 0 or c == 0:\n        return 1\n    if (r, c) not in memo:\n        memo[(r, c)] = paths(r - 1, c) + paths(r, c - 1)\n    return memo[(r, c)]\n\n\nprint(paths(5, 5), len(memo))\n",
+    "output": "252 25\n",
+    "quiz": [
+     {
+      "prompt": "What does memoisation do?",
+      "options": [
+       "It makes the program use less memory",
+       "It stores each answer so it is computed only once",
+       "It sorts the answers"
+      ],
+      "answer": 1,
+      "explanation": "The cache trades a little memory for a lot of saved work."
+     },
+     {
+      "prompt": "Why does the cached version stay fast on a bigger grid?",
+      "options": [
+       "Bigger grids have fewer paths",
+       "There are only rows times columns different questions to answer",
+       "The cache is cleared on every call"
+      ],
+      "answer": 1,
+      "explanation": "Each cell is worked out once, however many paths run through it."
+     }
+    ],
+    "challenge": "grid-paths",
+    "more": []
+   },
+   {
+    "slug": "dp-coins",
+    "module": "Dynamic programming",
+    "title": "Building a table of answers",
+    "text": "Memoisation works from the big question down. You can also work from the small questions up, filling a table in order so that every answer you need is already there. This is the other classic form of dynamic programming.\n\nTake the fewest coins that make an amount. The table `best[v]` holds the fewest coins for exactly `v`. It starts with `best[0] = 0`, because zero coins make zero. For every larger `v`, try each coin `c` that fits: the answer could be one coin more than `best[v - c]`. Keep the smallest, and remember that some amounts are impossible.\n\nIn Python, `float('inf')` is a handy stand-in for \"impossible so far\", because `min` ignores it whenever a real answer exists.",
+    "example": "def fewest(amount, coins):\n    inf = float(\"inf\")\n    best = [0] + [inf] * amount\n    for v in range(1, amount + 1):\n        for c in coins:\n            if c <= v:\n                best[v] = min(best[v], best[v - c] + 1)\n    return best[amount] if best[amount] != inf else -1\n\n\nprint(fewest(11, [1, 2, 5]), fewest(3, [2]))\n",
+    "output": "3 -1\n",
+    "quiz": [
+     {
+      "prompt": "In the coin table, what does best[v] mean?",
+      "options": [
+       "The number of ways to make v",
+       "The fewest coins that make exactly v",
+       "The largest coin that fits into v"
+      ],
+      "answer": 1,
+      "explanation": "Every entry answers the same question for a different amount."
+     },
+     {
+      "prompt": "Why does the table start with best[0] = 0?",
+      "options": [
+       "It marks the largest coin",
+       "Arrays always start at zero",
+       "Zero coins make zero, and every other answer is built on top of it"
+      ],
+      "answer": 2,
+      "explanation": "Each answer is one coin plus an earlier answer, so the chain must start somewhere."
+     }
+    ],
+    "challenge": "coin-change",
+    "more": []
+   },
+   {
+    "slug": "dp-sequences",
+    "module": "Dynamic programming",
+    "title": "Dynamic programming on sequences",
+    "text": "Dynamic programming also works on lists. Take the longest increasing subsequence: the longest group of numbers, in their original order but with gaps allowed, that keeps going up.\n\nLet `best[i]` be the length of the longest increasing subsequence that ends at position i. Position `i` can extend any earlier position `j` whose number is smaller, so `best[i]` is one more than the best of those, or 1 if there are none. The answer to the whole problem is the largest value in the table.\n\nChoosing the right meaning for the table, here \"ends at i\", is most of the skill.\n\nIn Python, `print(*best)` prints the items separated by spaces, and `max(best)` is the answer.",
+    "example": "a = [10, 9, 2, 5, 3, 7, 101, 18]\nbest = [1] * len(a)\nfor i in range(len(a)):\n    for j in range(i):\n        if a[j] < a[i]:\n            best[i] = max(best[i], best[j] + 1)\nprint(*best, \"|\", max(best))\n",
+    "output": "1 1 1 2 2 3 4 4 | 4\n",
+    "quiz": [
+     {
+      "prompt": "What does best[i] store in this table?",
+      "options": [
+       "The largest number up to position i",
+       "The length of the longest increasing subsequence that ends at position i",
+       "How many numbers are smaller than a[i]"
+      ],
+      "answer": 1,
+      "explanation": "Fixing where the subsequence ends makes each answer depend only on earlier answers."
+     },
+     {
+      "prompt": "How is best[i] worked out?",
+      "options": [
+       "The sum of all earlier results",
+       "The average of the earlier results",
+       "One more than the best earlier result among smaller numbers"
+      ],
+      "answer": 2,
+      "explanation": "Position i extends the best subsequence that ends in a smaller number."
+     }
+    ],
+    "challenge": "longest-increasing-subsequence",
+    "more": []
+   },
+   {
+    "slug": "backtracking",
+    "module": "Search and numbers",
+    "title": "Backtracking: try, check, undo",
+    "text": "Some problems ask you to choose from many options, where most combinations are wrong. Backtracking builds an answer one choice at a time. After each choice it checks whether the answer can still work. If it can, it goes deeper. If it cannot, it undoes the last choice and tries the next option.\n\nCounting the subsets of a list that add up to a target is a small example: for each number, either take it or skip it. When the remaining target hits 0 you have found one. If it goes below 0 or the numbers run out, stop early because this branch is hopeless. The queens puzzle works the same way, placing one queen per row and undoing a placement when a row has no safe square.\n\nIn Python, a recursive helper is a normal `def` function that calls itself. Python allows about 1000 nested calls, which is plenty for puzzles this size.",
+    "example": "nums = [1, 2, 3, 4]\n\n\ndef count(i, remaining):\n    if remaining == 0:\n        return 1\n    if i == len(nums) or remaining < 0:\n        return 0\n    return count(i + 1, remaining - nums[i]) + count(i + 1, remaining)\n\n\nprint(count(0, 5))\n",
+    "output": "2\n",
+    "quiz": [
+     {
+      "prompt": "What does backtracking do when a choice leads nowhere?",
+      "options": [
+       "It starts again from the very beginning",
+       "It undoes the choice and tries the next option",
+       "It stops the whole program"
+      ],
+      "answer": 1,
+      "explanation": "Only the last choice is undone, so earlier good choices are kept."
+     },
+     {
+      "prompt": "Why return early when remaining is below 0?",
+      "options": [
+       "Negative numbers cannot be stored",
+       "Going further cannot help, so the branch is abandoned",
+       "To keep the list sorted"
+      ],
+      "answer": 1,
+      "explanation": "Cutting off hopeless branches is what makes backtracking faster than trying everything."
+     }
+    ],
+    "challenge": "count-queens",
+    "more": []
+   },
+   {
+    "slug": "modular",
+    "module": "Search and numbers",
+    "title": "Huge numbers and remainders",
+    "text": "Some answers are far too big to write down: `2` to the power `1,000,000,000` has hundreds of millions of digits. Often only the remainder after dividing by some `m` is wanted. The key fact is that you can take the remainder at every step and get the same final answer: `(a * b) % m` equals `((a % m) * (b % m)) % m`. Numbers then stay small all the way.\n\nExponentiation by squaring adds a second trick. To compute `a` to the power `b`, keep a `base` and a `result`. When `b` is odd, multiply `result` by `base`. Then square `base` and halve `b`. A power of a billion needs only about 30 rounds instead of a billion multiplications.\n\nIn Python, integers never overflow, so `pow(a, b, m)` is built in. Writing the loop yourself shows how it works, and keeps every number small.",
+    "example": "def mod_pow(a, b, m):\n    result, base = 1 % m, a % m\n    while b > 0:\n        if b % 2 == 1:\n            result = result * base % m\n        base = base * base % m\n        b //= 2\n    return result\n\n\nprint(mod_pow(2, 100, 1000), 12345 * 67890 % 97)\n",
+    "output": "376 31\n",
+    "quiz": [
+     {
+      "prompt": "Why take the remainder after every multiplication?",
+      "options": [
+       "Multiplying large numbers is not allowed",
+       "The remainder makes the answer exact",
+       "The numbers stay small instead of growing without limit"
+      ],
+      "answer": 2,
+      "explanation": "Taking a remainder early never changes the final remainder."
+     },
+     {
+      "prompt": "About how many rounds does exponentiation by squaring need for a power of 1,000,000,000?",
+      "options": [
+       "About 500",
+       "About 1,000,000,000",
+       "About 30"
+      ],
+      "answer": 2,
+      "explanation": "Halving the exponent each round reaches 0 after about 30 rounds."
+     }
+    ],
+    "challenge": "mod-pow",
+    "more": [
+     "power"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "javascript-advanced",
+  "language": "javascript",
+  "level": "advanced",
+  "title": "JavaScript Advanced: Dynamic Programming and Search",
+  "summary": "Efficiency, binary search, dynamic programming, backtracking and modular arithmetic in JavaScript.",
+  "lessons": [
+   {
+    "slug": "complexity",
+    "module": "Efficiency",
+    "title": "Counting the work: how fast does it grow?",
+    "text": "A program that is fine for 10 items can be hopeless for a million. To judge a solution, count how much work it does as the input grows.\n\nChecking every pair in a list of n items makes about n x n / 2 comparisons: twice as many items means about four times the work. Remembering what you have already seen in a map or set lets you handle each item with one quick lookup, so the work grows in step with the list. Programmers write these growth rates as O(n squared) and O(n).\n\nThe price is memory: the map has to store the numbers it has seen. Trading memory for speed is one of the most common ideas in programming.\n\nIn JavaScript, `new Set()` has `has` and `add`, and both are quick however large the set is.",
+    "example": "const k = 21;\nconst nums = Array.from({ length: 20 }, (_, i) => i + 1);\nlet slow = 0;\nfor (let i = 0; i < nums.length; i++) {\n  for (let j = i + 1; j < nums.length; j++) {\n    slow++; // one comparison\n  }\n}\nconst seen = new Set();\nlet fast = 0, pairs = 0;\nfor (const x of nums) {\n  fast++;\n  if (seen.has(k - x)) pairs++;\n  seen.add(x);\n}\nconsole.log(pairs, slow, fast);\n",
+    "output": "10 190 20\n",
+    "quiz": [
+     {
+      "prompt": "If a list grows from 1,000 to 2,000 items, how does the work of a check-every-pair loop change?",
+      "options": [
+       "It doubles",
+       "It stays the same",
+       "It grows about four times"
+      ],
+      "answer": 2,
+      "explanation": "Pairs grow with n times n, so doubling n quadruples the work."
+     },
+     {
+      "prompt": "How does the set-based version get faster?",
+      "options": [
+       "It remembers earlier numbers, so each new number needs one quick lookup",
+       "It skips half of the list",
+       "It sorts the list first"
+      ],
+      "answer": 0,
+      "explanation": "One lookup per item means the work grows in step with the list."
+     }
+    ],
+    "challenge": "two-sum-pairs",
+    "more": []
+   },
+   {
+    "slug": "binary-search",
+    "module": "Efficiency",
+    "title": "Binary search: halve the problem",
+    "text": "To find a name in a phone book you do not read every page. You open it in the middle, see whether your name comes before or after, and throw away half the book. Repeat, and you find any name in a handful of steps.\n\nBinary search does exactly this on a sorted list. Keep two ends, `lo` and `hi`. Look at the middle item: if it is the target you are done, if it is too small move `lo` past it, if it is too big move `hi` before it. Each round halves what is left, so a million items need only about 20 steps.\n\nThe list must be sorted. On an unsorted list, binary search gives wrong answers without any warning.\n\nIn JavaScript, `/` gives decimals, so round down with `Math.floor((lo + hi) / 2)` to get a valid index.",
+    "example": "const nums = Array.from({ length: 15 }, (_, i) => 2 * i + 1);\nlet lo = 0, hi = nums.length - 1, steps = 0, found = -1;\nwhile (lo <= hi) {\n  steps++;\n  const mid = Math.floor((lo + hi) / 2);\n  if (nums[mid] === 23) {\n    found = mid;\n    break;\n  }\n  if (nums[mid] < 23) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(found, steps);\n",
+    "output": "11 2\n",
+    "quiz": [
+     {
+      "prompt": "What must be true about the list for binary search to work?",
+      "options": [
+       "It must be sorted",
+       "It must have an even length",
+       "It must contain no negative numbers"
+      ],
+      "answer": 0,
+      "explanation": "Throwing away half the list is only safe when the order tells you which half."
+     },
+     {
+      "prompt": "About how many steps does binary search need for 1,000,000 sorted items?",
+      "options": [
+       "About 500,000",
+       "About 1,000",
+       "About 20"
+      ],
+      "answer": 2,
+      "explanation": "Halving a million twenty times reaches 1."
+     }
+    ],
+    "challenge": "binary-search",
+    "more": [
+     "sort-numbers"
+    ]
+   },
+   {
+    "slug": "expand-centre",
+    "module": "Efficiency",
+    "title": "Smarter than brute force: expanding from a centre",
+    "text": "A palindrome reads the same forwards and backwards. To find the longest palindromic piece inside a word, the brute-force way tests every substring, which is a lot of work.\n\nNotice that every palindrome has a centre: one letter in the middle (as in `aba`) or the gap between two letters (as in `abba`). From each possible centre, grow outwards one letter on each side for as long as the two letters match. A word of n letters has about 2n centres, and each grows at most n steps, so the work is far smaller than testing every substring.\n\nIn JavaScript, loop over both kinds of centre with `for (const [a, b] of [[i, i], [i, i + 1]])`, and update `best` with `Math.max`.",
+    "example": "const s = \"babad\";\nlet best = 0;\nfor (let i = 0; i < s.length; i++) {\n  for (const [a, b] of [[i, i], [i, i + 1]]) {\n    let l = a, r = b;\n    while (l >= 0 && r < s.length && s[l] === s[r]) {\n      l--;\n      r++;\n    }\n    best = Math.max(best, r - l - 1);\n  }\n}\nconsole.log(best);\n",
+    "output": "3\n",
+    "quiz": [
+     {
+      "prompt": "What is the centre of an even-length palindrome such as \"abba\"?",
+      "options": [
+       "The first letter",
+       "There is no centre",
+       "The gap between the two middle letters"
+      ],
+      "answer": 2,
+      "explanation": "The two b's mirror each other around the gap between them."
+     },
+     {
+      "prompt": "Why is expanding from centres faster than checking every substring?",
+      "options": [
+       "It skips the last letter",
+       "Each centre grows only while the letters keep matching",
+       "It works on a sorted copy of the word"
+      ],
+      "answer": 1,
+      "explanation": "A centre stops as soon as the two ends differ."
+     }
+    ],
+    "challenge": "longest-palindrome",
+    "more": [
+     "palindrome"
+    ]
+   },
+   {
+    "slug": "memoisation",
+    "module": "Dynamic programming",
+    "title": "Never solve the same problem twice",
+    "text": "Some problems break into smaller versions of themselves, and those smaller versions repeat. Counting the paths through a grid is one: the number of ways to reach a cell is the number of ways to reach the cell above it plus the number of ways to reach the cell to its left.\n\nA plain recursive solution answers the same question again and again and gets very slow. Memoisation fixes that with a cache: before computing an answer, check whether you already have it. If so, return it. If not, compute it once and store it. This is the first idea of dynamic programming.\n\nWith a cache, the work is just the number of different questions, here rows times columns.\n\nIn JavaScript, a `Map` needs a single key, so join the row and column into text such as `` `${r},${c}` ``. `memo.get(key)` is `undefined` when nothing is stored yet.",
+    "example": "const memo = new Map();\n\nfunction paths(r, c) {\n  if (r === 0 || c === 0) return 1;\n  const key = `${r},${c}`;\n  const hit = memo.get(key);\n  if (hit !== undefined) return hit;\n  const value = paths(r - 1, c) + paths(r, c - 1);\n  memo.set(key, value);\n  return value;\n}\n\nconsole.log(paths(5, 5), memo.size);\n",
+    "output": "252 25\n",
+    "quiz": [
+     {
+      "prompt": "What does memoisation do?",
+      "options": [
+       "It makes the program use less memory",
+       "It stores each answer so it is computed only once",
+       "It sorts the answers"
+      ],
+      "answer": 1,
+      "explanation": "The cache trades a little memory for a lot of saved work."
+     },
+     {
+      "prompt": "Why does the cached version stay fast on a bigger grid?",
+      "options": [
+       "Bigger grids have fewer paths",
+       "There are only rows times columns different questions to answer",
+       "The cache is cleared on every call"
+      ],
+      "answer": 1,
+      "explanation": "Each cell is worked out once, however many paths run through it."
+     }
+    ],
+    "challenge": "grid-paths",
+    "more": []
+   },
+   {
+    "slug": "dp-coins",
+    "module": "Dynamic programming",
+    "title": "Building a table of answers",
+    "text": "Memoisation works from the big question down. You can also work from the small questions up, filling a table in order so that every answer you need is already there. This is the other classic form of dynamic programming.\n\nTake the fewest coins that make an amount. The table `best[v]` holds the fewest coins for exactly `v`. It starts with `best[0] = 0`, because zero coins make zero. For every larger `v`, try each coin `c` that fits: the answer could be one coin more than `best[v - c]`. Keep the smallest, and remember that some amounts are impossible.\n\nIn JavaScript, `Infinity` is a handy stand-in for \"impossible so far\", because `Math.min` ignores it whenever a real answer exists.",
+    "example": "function fewest(amount, coins) {\n  const best = [0];\n  for (let v = 1; v <= amount; v++) {\n    best[v] = Infinity;\n    for (const c of coins) {\n      if (c <= v) best[v] = Math.min(best[v], best[v - c] + 1);\n    }\n  }\n  return best[amount] === Infinity ? -1 : best[amount];\n}\n\nconsole.log(fewest(11, [1, 2, 5]), fewest(3, [2]));\n",
+    "output": "3 -1\n",
+    "quiz": [
+     {
+      "prompt": "In the coin table, what does best[v] mean?",
+      "options": [
+       "The number of ways to make v",
+       "The fewest coins that make exactly v",
+       "The largest coin that fits into v"
+      ],
+      "answer": 1,
+      "explanation": "Every entry answers the same question for a different amount."
+     },
+     {
+      "prompt": "Why does the table start with best[0] = 0?",
+      "options": [
+       "It marks the largest coin",
+       "Arrays always start at zero",
+       "Zero coins make zero, and every other answer is built on top of it"
+      ],
+      "answer": 2,
+      "explanation": "Each answer is one coin plus an earlier answer, so the chain must start somewhere."
+     }
+    ],
+    "challenge": "coin-change",
+    "more": []
+   },
+   {
+    "slug": "dp-sequences",
+    "module": "Dynamic programming",
+    "title": "Dynamic programming on sequences",
+    "text": "Dynamic programming also works on lists. Take the longest increasing subsequence: the longest group of numbers, in their original order but with gaps allowed, that keeps going up.\n\nLet `best[i]` be the length of the longest increasing subsequence that ends at position i. Position `i` can extend any earlier position `j` whose number is smaller, so `best[i]` is one more than the best of those, or 1 if there are none. The answer to the whole problem is the largest value in the table.\n\nChoosing the right meaning for the table, here \"ends at i\", is most of the skill.\n\nIn JavaScript, `a.map(() => 1)` creates a table of ones the same length as `a`, and `Math.max(...best)` is the answer.",
+    "example": "const a = [10, 9, 2, 5, 3, 7, 101, 18];\nconst best = a.map(() => 1);\nfor (let i = 0; i < a.length; i++) {\n  for (let j = 0; j < i; j++) {\n    if (a[j] < a[i]) best[i] = Math.max(best[i], best[j] + 1);\n  }\n}\nconsole.log(best.join(\" \"), \"|\", Math.max(...best));\n",
+    "output": "1 1 1 2 2 3 4 4 | 4\n",
+    "quiz": [
+     {
+      "prompt": "What does best[i] store in this table?",
+      "options": [
+       "The largest number up to position i",
+       "The length of the longest increasing subsequence that ends at position i",
+       "How many numbers are smaller than a[i]"
+      ],
+      "answer": 1,
+      "explanation": "Fixing where the subsequence ends makes each answer depend only on earlier answers."
+     },
+     {
+      "prompt": "How is best[i] worked out?",
+      "options": [
+       "The sum of all earlier results",
+       "The average of the earlier results",
+       "One more than the best earlier result among smaller numbers"
+      ],
+      "answer": 2,
+      "explanation": "Position i extends the best subsequence that ends in a smaller number."
+     }
+    ],
+    "challenge": "longest-increasing-subsequence",
+    "more": []
+   },
+   {
+    "slug": "backtracking",
+    "module": "Search and numbers",
+    "title": "Backtracking: try, check, undo",
+    "text": "Some problems ask you to choose from many options, where most combinations are wrong. Backtracking builds an answer one choice at a time. After each choice it checks whether the answer can still work. If it can, it goes deeper. If it cannot, it undoes the last choice and tries the next option.\n\nCounting the subsets of a list that add up to a target is a small example: for each number, either take it or skip it. When the remaining target hits 0 you have found one. If it goes below 0 or the numbers run out, stop early because this branch is hopeless. The queens puzzle works the same way, placing one queen per row and undoing a placement when a row has no safe square.\n\nIn JavaScript, a recursive helper is a normal `function` that calls itself. Deep recursion is limited by the call stack, but puzzles this size stay far below the limit.",
+    "example": "const nums = [1, 2, 3, 4];\n\nfunction count(i, remaining) {\n  if (remaining === 0) return 1;\n  if (i === nums.length || remaining < 0) return 0;\n  return count(i + 1, remaining - nums[i]) + count(i + 1, remaining);\n}\n\nconsole.log(count(0, 5));\n",
+    "output": "2\n",
+    "quiz": [
+     {
+      "prompt": "What does backtracking do when a choice leads nowhere?",
+      "options": [
+       "It starts again from the very beginning",
+       "It undoes the choice and tries the next option",
+       "It stops the whole program"
+      ],
+      "answer": 1,
+      "explanation": "Only the last choice is undone, so earlier good choices are kept."
+     },
+     {
+      "prompt": "Why return early when remaining is below 0?",
+      "options": [
+       "Negative numbers cannot be stored",
+       "Going further cannot help, so the branch is abandoned",
+       "To keep the list sorted"
+      ],
+      "answer": 1,
+      "explanation": "Cutting off hopeless branches is what makes backtracking faster than trying everything."
+     }
+    ],
+    "challenge": "count-queens",
+    "more": []
+   },
+   {
+    "slug": "modular",
+    "module": "Search and numbers",
+    "title": "Huge numbers and remainders",
+    "text": "Some answers are far too big to write down: `2` to the power `1,000,000,000` has hundreds of millions of digits. Often only the remainder after dividing by some `m` is wanted. The key fact is that you can take the remainder at every step and get the same final answer: `(a * b) % m` equals `((a % m) * (b % m)) % m`. Numbers then stay small all the way.\n\nExponentiation by squaring adds a second trick. To compute `a` to the power `b`, keep a `base` and a `result`. When `b` is odd, multiply `result` by `base`. Then square `base` and halve `b`. A power of a billion needs only about 30 rounds instead of a billion multiplications.\n\nIn JavaScript, normal numbers lose exactness above 9 quadrillion. Use `BigInt` (write `2n`, not `2`) for products that can grow that large, and print with `.toString()`.",
+    "example": "function modPow(a, b, m) {\n  let result = 1n % m, base = a % m, e = b;\n  while (e > 0n) {\n    if (e % 2n === 1n) result = result * base % m;\n    base = base * base % m;\n    e /= 2n;\n  }\n  return result;\n}\n\nconsole.log(modPow(2n, 100n, 1000n).toString(), (12345 * 67890 % 97).toString());\n",
+    "output": "376 31\n",
+    "quiz": [
+     {
+      "prompt": "Why take the remainder after every multiplication?",
+      "options": [
+       "Multiplying large numbers is not allowed",
+       "The remainder makes the answer exact",
+       "The numbers stay small instead of growing without limit"
+      ],
+      "answer": 2,
+      "explanation": "Taking a remainder early never changes the final remainder."
+     },
+     {
+      "prompt": "About how many rounds does exponentiation by squaring need for a power of 1,000,000,000?",
+      "options": [
+       "About 500",
+       "About 1,000,000,000",
+       "About 30"
+      ],
+      "answer": 2,
+      "explanation": "Halving the exponent each round reaches 0 after about 30 rounds."
+     }
+    ],
+    "challenge": "mod-pow",
+    "more": [
+     "power"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "typescript-advanced",
+  "language": "typescript",
+  "level": "advanced",
+  "title": "TypeScript Advanced: Dynamic Programming and Search",
+  "summary": "Efficiency, binary search, dynamic programming, backtracking and modular arithmetic, fully typed.",
+  "lessons": [
+   {
+    "slug": "complexity",
+    "module": "Efficiency",
+    "title": "Counting the work: how fast does it grow?",
+    "text": "A program that is fine for 10 items can be hopeless for a million. To judge a solution, count how much work it does as the input grows.\n\nChecking every pair in a list of n items makes about n x n / 2 comparisons: twice as many items means about four times the work. Remembering what you have already seen in a map or set lets you handle each item with one quick lookup, so the work grows in step with the list. Programmers write these growth rates as O(n squared) and O(n).\n\nThe price is memory: the map has to store the numbers it has seen. Trading memory for speed is one of the most common ideas in programming.\n\nIn TypeScript, `new Set<number>()` tells the compiler what the set holds.",
+    "example": "const k = 21;\nconst nums: number[] = Array.from({ length: 20 }, (_, i) => i + 1);\nlet slow = 0;\nfor (let i = 0; i < nums.length; i++) {\n  for (let j = i + 1; j < nums.length; j++) {\n    slow++; // one comparison\n  }\n}\nconst seen = new Set<number>();\nlet fast = 0, pairs = 0;\nfor (const x of nums) {\n  fast++;\n  if (seen.has(k - x)) pairs++;\n  seen.add(x);\n}\nconsole.log(pairs, slow, fast);\n",
+    "output": "10 190 20\n",
+    "quiz": [
+     {
+      "prompt": "If a list grows from 1,000 to 2,000 items, how does the work of a check-every-pair loop change?",
+      "options": [
+       "It doubles",
+       "It stays the same",
+       "It grows about four times"
+      ],
+      "answer": 2,
+      "explanation": "Pairs grow with n times n, so doubling n quadruples the work."
+     },
+     {
+      "prompt": "How does the set-based version get faster?",
+      "options": [
+       "It remembers earlier numbers, so each new number needs one quick lookup",
+       "It skips half of the list",
+       "It sorts the list first"
+      ],
+      "answer": 0,
+      "explanation": "One lookup per item means the work grows in step with the list."
+     }
+    ],
+    "challenge": "two-sum-pairs",
+    "more": []
+   },
+   {
+    "slug": "binary-search",
+    "module": "Efficiency",
+    "title": "Binary search: halve the problem",
+    "text": "To find a name in a phone book you do not read every page. You open it in the middle, see whether your name comes before or after, and throw away half the book. Repeat, and you find any name in a handful of steps.\n\nBinary search does exactly this on a sorted list. Keep two ends, `lo` and `hi`. Look at the middle item: if it is the target you are done, if it is too small move `lo` past it, if it is too big move `hi` before it. Each round halves what is left, so a million items need only about 20 steps.\n\nThe list must be sorted. On an unsorted list, binary search gives wrong answers without any warning.\n\nIn TypeScript, `/` gives a `number` that may have decimals, so round down with `Math.floor((lo + hi) / 2)` to get a valid index.",
+    "example": "const nums = Array.from({ length: 15 }, (_, i) => 2 * i + 1);\nlet lo = 0, hi = nums.length - 1, steps = 0, found = -1;\nwhile (lo <= hi) {\n  steps++;\n  const mid = Math.floor((lo + hi) / 2);\n  if (nums[mid] === 23) {\n    found = mid;\n    break;\n  }\n  if (nums[mid] < 23) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(found, steps);\n",
+    "output": "11 2\n",
+    "quiz": [
+     {
+      "prompt": "What must be true about the list for binary search to work?",
+      "options": [
+       "It must be sorted",
+       "It must have an even length",
+       "It must contain no negative numbers"
+      ],
+      "answer": 0,
+      "explanation": "Throwing away half the list is only safe when the order tells you which half."
+     },
+     {
+      "prompt": "About how many steps does binary search need for 1,000,000 sorted items?",
+      "options": [
+       "About 500,000",
+       "About 1,000",
+       "About 20"
+      ],
+      "answer": 2,
+      "explanation": "Halving a million twenty times reaches 1."
+     }
+    ],
+    "challenge": "binary-search",
+    "more": [
+     "sort-numbers"
+    ]
+   },
+   {
+    "slug": "expand-centre",
+    "module": "Efficiency",
+    "title": "Smarter than brute force: expanding from a centre",
+    "text": "A palindrome reads the same forwards and backwards. To find the longest palindromic piece inside a word, the brute-force way tests every substring, which is a lot of work.\n\nNotice that every palindrome has a centre: one letter in the middle (as in `aba`) or the gap between two letters (as in `abba`). From each possible centre, grow outwards one letter on each side for as long as the two letters match. A word of n letters has about 2n centres, and each grows at most n steps, so the work is far smaller than testing every substring.\n\nIn TypeScript, `for (const [a, b] of [[i, i], [i, i + 1]])` works because the compiler knows each pair holds two numbers.",
+    "example": "const s = \"babad\";\nlet best = 0;\nfor (let i = 0; i < s.length; i++) {\n  for (const [a, b] of [[i, i], [i, i + 1]]) {\n    let l = a, r = b;\n    while (l >= 0 && r < s.length && s[l] === s[r]) {\n      l--;\n      r++;\n    }\n    best = Math.max(best, r - l - 1);\n  }\n}\nconsole.log(best);\n",
+    "output": "3\n",
+    "quiz": [
+     {
+      "prompt": "What is the centre of an even-length palindrome such as \"abba\"?",
+      "options": [
+       "The first letter",
+       "There is no centre",
+       "The gap between the two middle letters"
+      ],
+      "answer": 2,
+      "explanation": "The two b's mirror each other around the gap between them."
+     },
+     {
+      "prompt": "Why is expanding from centres faster than checking every substring?",
+      "options": [
+       "It skips the last letter",
+       "Each centre grows only while the letters keep matching",
+       "It works on a sorted copy of the word"
+      ],
+      "answer": 1,
+      "explanation": "A centre stops as soon as the two ends differ."
+     }
+    ],
+    "challenge": "longest-palindrome",
+    "more": [
+     "palindrome"
+    ]
+   },
+   {
+    "slug": "memoisation",
+    "module": "Dynamic programming",
+    "title": "Never solve the same problem twice",
+    "text": "Some problems break into smaller versions of themselves, and those smaller versions repeat. Counting the paths through a grid is one: the number of ways to reach a cell is the number of ways to reach the cell above it plus the number of ways to reach the cell to its left.\n\nA plain recursive solution answers the same question again and again and gets very slow. Memoisation fixes that with a cache: before computing an answer, check whether you already have it. If so, return it. If not, compute it once and store it. This is the first idea of dynamic programming.\n\nWith a cache, the work is just the number of different questions, here rows times columns.\n\nIn TypeScript, declare the cache as `new Map<string, number>()`. `memo.get(key)` has the type `number | undefined`, and the compiler makes you handle the missing case.",
+    "example": "const memo = new Map<string, number>();\n\nfunction paths(r: number, c: number): number {\n  if (r === 0 || c === 0) return 1;\n  const key = `${r},${c}`;\n  const hit = memo.get(key);\n  if (hit !== undefined) return hit;\n  const value = paths(r - 1, c) + paths(r, c - 1);\n  memo.set(key, value);\n  return value;\n}\n\nconsole.log(paths(5, 5), memo.size);\n",
+    "output": "252 25\n",
+    "quiz": [
+     {
+      "prompt": "What does memoisation do?",
+      "options": [
+       "It makes the program use less memory",
+       "It stores each answer so it is computed only once",
+       "It sorts the answers"
+      ],
+      "answer": 1,
+      "explanation": "The cache trades a little memory for a lot of saved work."
+     },
+     {
+      "prompt": "Why does the cached version stay fast on a bigger grid?",
+      "options": [
+       "Bigger grids have fewer paths",
+       "There are only rows times columns different questions to answer",
+       "The cache is cleared on every call"
+      ],
+      "answer": 1,
+      "explanation": "Each cell is worked out once, however many paths run through it."
+     }
+    ],
+    "challenge": "grid-paths",
+    "more": []
+   },
+   {
+    "slug": "dp-coins",
+    "module": "Dynamic programming",
+    "title": "Building a table of answers",
+    "text": "Memoisation works from the big question down. You can also work from the small questions up, filling a table in order so that every answer you need is already there. This is the other classic form of dynamic programming.\n\nTake the fewest coins that make an amount. The table `best[v]` holds the fewest coins for exactly `v`. It starts with `best[0] = 0`, because zero coins make zero. For every larger `v`, try each coin `c` that fits: the answer could be one coin more than `best[v - c]`. Keep the smallest, and remember that some amounts are impossible.\n\nIn TypeScript, `Infinity` is a valid `number`, so a `number[]` table can hold \"impossible so far\" without any special type.",
+    "example": "function fewest(amount: number, coins: number[]): number {\n  const best: number[] = [0];\n  for (let v = 1; v <= amount; v++) {\n    best[v] = Infinity;\n    for (const c of coins) {\n      if (c <= v) best[v] = Math.min(best[v], best[v - c] + 1);\n    }\n  }\n  return best[amount] === Infinity ? -1 : best[amount];\n}\n\nconsole.log(fewest(11, [1, 2, 5]), fewest(3, [2]));\n",
+    "output": "3 -1\n",
+    "quiz": [
+     {
+      "prompt": "In the coin table, what does best[v] mean?",
+      "options": [
+       "The number of ways to make v",
+       "The fewest coins that make exactly v",
+       "The largest coin that fits into v"
+      ],
+      "answer": 1,
+      "explanation": "Every entry answers the same question for a different amount."
+     },
+     {
+      "prompt": "Why does the table start with best[0] = 0?",
+      "options": [
+       "It marks the largest coin",
+       "Arrays always start at zero",
+       "Zero coins make zero, and every other answer is built on top of it"
+      ],
+      "answer": 2,
+      "explanation": "Each answer is one coin plus an earlier answer, so the chain must start somewhere."
+     }
+    ],
+    "challenge": "coin-change",
+    "more": []
+   },
+   {
+    "slug": "dp-sequences",
+    "module": "Dynamic programming",
+    "title": "Dynamic programming on sequences",
+    "text": "Dynamic programming also works on lists. Take the longest increasing subsequence: the longest group of numbers, in their original order but with gaps allowed, that keeps going up.\n\nLet `best[i]` be the length of the longest increasing subsequence that ends at position i. Position `i` can extend any earlier position `j` whose number is smaller, so `best[i]` is one more than the best of those, or 1 if there are none. The answer to the whole problem is the largest value in the table.\n\nChoosing the right meaning for the table, here \"ends at i\", is most of the skill.\n\nIn TypeScript, `a.map(() => 1)` is a `number[]` of ones, and `Math.max(...best)` is the answer.",
+    "example": "const a = [10, 9, 2, 5, 3, 7, 101, 18];\nconst best = a.map(() => 1);\nfor (let i = 0; i < a.length; i++) {\n  for (let j = 0; j < i; j++) {\n    if (a[j] < a[i]) best[i] = Math.max(best[i], best[j] + 1);\n  }\n}\nconsole.log(best.join(\" \"), \"|\", Math.max(...best));\n",
+    "output": "1 1 1 2 2 3 4 4 | 4\n",
+    "quiz": [
+     {
+      "prompt": "What does best[i] store in this table?",
+      "options": [
+       "The largest number up to position i",
+       "The length of the longest increasing subsequence that ends at position i",
+       "How many numbers are smaller than a[i]"
+      ],
+      "answer": 1,
+      "explanation": "Fixing where the subsequence ends makes each answer depend only on earlier answers."
+     },
+     {
+      "prompt": "How is best[i] worked out?",
+      "options": [
+       "The sum of all earlier results",
+       "The average of the earlier results",
+       "One more than the best earlier result among smaller numbers"
+      ],
+      "answer": 2,
+      "explanation": "Position i extends the best subsequence that ends in a smaller number."
+     }
+    ],
+    "challenge": "longest-increasing-subsequence",
+    "more": []
+   },
+   {
+    "slug": "backtracking",
+    "module": "Search and numbers",
+    "title": "Backtracking: try, check, undo",
+    "text": "Some problems ask you to choose from many options, where most combinations are wrong. Backtracking builds an answer one choice at a time. After each choice it checks whether the answer can still work. If it can, it goes deeper. If it cannot, it undoes the last choice and tries the next option.\n\nCounting the subsets of a list that add up to a target is a small example: for each number, either take it or skip it. When the remaining target hits 0 you have found one. If it goes below 0 or the numbers run out, stop early because this branch is hopeless. The queens puzzle works the same way, placing one queen per row and undoing a placement when a row has no safe square.\n\nIn TypeScript, give the recursive helper explicit types, as in `function count(i: number, remaining: number): number`, so the compiler can check every call.",
+    "example": "const nums: number[] = [1, 2, 3, 4];\n\nfunction count(i: number, remaining: number): number {\n  if (remaining === 0) return 1;\n  if (i === nums.length || remaining < 0) return 0;\n  return count(i + 1, remaining - nums[i]) + count(i + 1, remaining);\n}\n\nconsole.log(count(0, 5));\n",
+    "output": "2\n",
+    "quiz": [
+     {
+      "prompt": "What does backtracking do when a choice leads nowhere?",
+      "options": [
+       "It starts again from the very beginning",
+       "It undoes the choice and tries the next option",
+       "It stops the whole program"
+      ],
+      "answer": 1,
+      "explanation": "Only the last choice is undone, so earlier good choices are kept."
+     },
+     {
+      "prompt": "Why return early when remaining is below 0?",
+      "options": [
+       "Negative numbers cannot be stored",
+       "Going further cannot help, so the branch is abandoned",
+       "To keep the list sorted"
+      ],
+      "answer": 1,
+      "explanation": "Cutting off hopeless branches is what makes backtracking faster than trying everything."
+     }
+    ],
+    "challenge": "count-queens",
+    "more": []
+   },
+   {
+    "slug": "modular",
+    "module": "Search and numbers",
+    "title": "Huge numbers and remainders",
+    "text": "Some answers are far too big to write down: `2` to the power `1,000,000,000` has hundreds of millions of digits. Often only the remainder after dividing by some `m` is wanted. The key fact is that you can take the remainder at every step and get the same final answer: `(a * b) % m` equals `((a % m) * (b % m)) % m`. Numbers then stay small all the way.\n\nExponentiation by squaring adds a second trick. To compute `a` to the power `b`, keep a `base` and a `result`. When `b` is odd, multiply `result` by `base`. Then square `base` and halve `b`. A power of a billion needs only about 30 rounds instead of a billion multiplications.\n\nIn TypeScript, use the `bigint` type (write `2n`, not `2`) when products can pass 9 quadrillion, and print with `.toString()`. The compiler stops you mixing `bigint` and `number`.",
+    "example": "function modPow(a: bigint, b: bigint, m: bigint): bigint {\n  let result = 1n % m, base = a % m, e = b;\n  while (e > 0n) {\n    if (e % 2n === 1n) result = result * base % m;\n    base = base * base % m;\n    e /= 2n;\n  }\n  return result;\n}\n\nconsole.log(modPow(2n, 100n, 1000n).toString(), (12345 * 67890 % 97).toString());\n",
+    "output": "376 31\n",
+    "quiz": [
+     {
+      "prompt": "Why take the remainder after every multiplication?",
+      "options": [
+       "Multiplying large numbers is not allowed",
+       "The remainder makes the answer exact",
+       "The numbers stay small instead of growing without limit"
+      ],
+      "answer": 2,
+      "explanation": "Taking a remainder early never changes the final remainder."
+     },
+     {
+      "prompt": "About how many rounds does exponentiation by squaring need for a power of 1,000,000,000?",
+      "options": [
+       "About 500",
+       "About 1,000,000,000",
+       "About 30"
+      ],
+      "answer": 2,
+      "explanation": "Halving the exponent each round reaches 0 after about 30 rounds."
+     }
+    ],
+    "challenge": "mod-pow",
+    "more": [
+     "power"
+    ]
    }
   ]
  }

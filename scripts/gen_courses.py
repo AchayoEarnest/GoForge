@@ -130,11 +130,15 @@ def js_course(ts):
     return lessons
 
 courses = [
-    {"slug": "go-beginner", "language": "go", "title": "Go for Beginners", "summary": "Write, compile and run your first Go programs.", "lessons": GO},
-    {"slug": "python-beginner", "language": "python", "title": "Python for Beginners", "summary": "Start programming with clear, readable Python.", "lessons": PY},
-    {"slug": "javascript-beginner", "language": "javascript", "title": "JavaScript for Beginners", "summary": "Learn the language of the web, running on Node.js.", "lessons": js_course(False)},
-    {"slug": "typescript-beginner", "language": "typescript", "title": "TypeScript for Beginners", "summary": "JavaScript with types that catch mistakes early.", "lessons": js_course(True)},
+    {"slug": "go-beginner", "language": "go", "level": "beginner", "title": "Go for Beginners", "summary": "Write, compile and run your first Go programs.", "lessons": GO},
+    {"slug": "python-beginner", "language": "python", "level": "beginner", "title": "Python for Beginners", "summary": "Start programming with clear, readable Python.", "lessons": PY},
+    {"slug": "javascript-beginner", "language": "javascript", "level": "beginner", "title": "JavaScript for Beginners", "summary": "Learn the language of the web, running on Node.js.", "lessons": js_course(False)},
+    {"slug": "typescript-beginner", "language": "typescript", "level": "beginner", "title": "TypeScript for Beginners", "summary": "JavaScript with types that catch mistakes early.", "lessons": js_course(True)},
 ]
+import intermediate
+courses += intermediate.build(L, q, go)
+import advanced
+courses += advanced.build(L, q, go)
 out = pathlib.Path(__file__).parent.parent / "database/seeds/courses.json"
 out.write_text(json.dumps(courses, indent=1, ensure_ascii=False) + "\n")
 print(sum(len(c["lessons"]) for c in courses), "lessons")

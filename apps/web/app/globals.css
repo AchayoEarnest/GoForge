@@ -1,20 +1,45 @@
 @import "tailwindcss";
 
-:root { --bg: #f8fafc; --surface: #ffffff; --text: #0b1220; --muted: #55657a; --line: #e2e8f0; --accent: #1d4ed8; --ok: #047857; --bad: #b91c1c; }
-:root[data-theme="dark"] { --bg: #0b1220; --surface: #111827; --text: #e5edf7; --muted: #94a3b8; --line: #243044; --accent: #60a5fa; --ok: #34d399; --bad: #f87171; }
-
-@theme inline {
-  --color-bg: var(--bg); --color-surface: var(--surface); --color-text: var(--text); --color-muted: var(--muted);
-  --color-line: var(--line); --color-accent: var(--accent); --color-ok: var(--ok); --color-bad: var(--bad);
+:root {
+  color-scheme: light;
+  --bg: #f4f7fb; --surface: #ffffff; --surface-2: #eaf0f7; --text: #14213d; --muted: #566884; --line: #dbe3ee;
+  --accent: #0e7490; --on-accent: #ffffff; --amber: #b45309; --ok: #047857; --bad: #b91c1c; --violet: #6d28d9;
+  --shadow: 0 1px 2px rgb(20 33 61 / 0.05), 0 4px 14px rgb(20 33 61 / 0.04);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c1322; --surface: #131c30; --surface-2: #1a2640; --text: #e8eefb; --muted: #9aabc7; --line: #27334f;
+  --accent: #22d3ee; --on-accent: #052a33; --amber: #fbbf24; --ok: #34d399; --bad: #f87171; --violet: #a78bfa;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px rgb(0 0 0 / 0.18);
 }
 
-body { background: var(--bg); color: var(--text); }
-@media print { header { display: none; } }
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-surface-2: var(--surface-2); --color-text: var(--text);
+  --color-muted: var(--muted); --color-line: var(--line); --color-accent: var(--accent); --color-on-accent: var(--on-accent);
+  --color-amber: var(--amber); --color-violet: var(--violet); --color-ok: var(--ok); --color-bad: var(--bad);
+  --font-sans: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body { min-height: 100dvh; background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.6; }
+h1, h2, h3 { letter-spacing: -0.015em; line-height: 1.2; }
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { header, footer { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+progress { appearance: none; -webkit-appearance: none; height: 0.5rem; border-radius: 999px; overflow: hidden; background: var(--surface-2); border: 0; }
+progress::-webkit-progress-bar { background: var(--surface-2); }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 999px; }
+progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
 
 @layer components {
-  .card { @apply rounded-xl border border-line bg-surface p-5; }
-  .btn { @apply inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-ghost { @apply inline-flex items-center justify-center rounded-lg border border-line px-3 py-2 text-sm font-medium hover:border-accent disabled:opacity-50; }
-  .field { @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm; }
+  .card { @apply rounded-2xl border border-line bg-surface p-5; box-shadow: var(--shadow); }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent transition hover:brightness-110 active:brightness-95 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-3.5 py-2 text-sm font-medium transition hover:border-accent hover:text-accent disabled:opacity-50; }
+  .field { @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm transition focus:border-accent; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-2.5 py-0.5 text-xs font-medium text-muted; }
+  .page-title { @apply text-3xl font-extrabold sm:text-4xl; }
+  .lead { @apply max-w-prose text-lg text-muted; }
 }
